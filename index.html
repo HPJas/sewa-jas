@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HPJAS — Persewaan Jas &amp; Booking Otomatis</title>
+  <title>HPJAS — Sewa &amp; Pembelian Jas</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -14,13 +14,14 @@
   <header class="bg-slate-950 text-white border-b border-amber-500/30 sticky top-0 z-20">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Suit &amp; Tuxedo Rental</span>
+        <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Suit &amp; Tuxedo Store</span>
         <h1 class="text-xl md:text-2xl font-bold tracking-tight">HPJAS</h1>
       </div>
-      <nav class="flex items-center gap-6 text-sm text-slate-300">
-        <a href="#katalog" class="hover:text-amber-400 transition">Koleksi Jas</a>
+      <nav class="flex flex-wrap items-center gap-4 md:gap-6 text-sm text-slate-300">
+        <a href="#katalog-sewa" class="hover:text-amber-400 transition">Katalog Sewa</a>
+        <a href="#katalog-beli" class="hover:text-amber-400 transition">Katalog Pembelian</a>
         <a href="#booking" class="bg-amber-400 text-slate-950 font-semibold px-4 py-2 rounded-lg hover:bg-amber-300 transition">
-          Booking Sekarang
+          Sewa &amp; Beli
         </a>
       </nav>
     </div>
@@ -30,57 +31,95 @@
     <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
       <div class="space-y-4">
         <p class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
-          Minimal Sewa 2 Hari &bull; Harga per 2 Hari
+          Sewa per 2 Hari &bull; Pembelian Koleksi Terpisah
         </p>
         <h2 class="text-3xl md:text-5xl font-bold leading-tight">
-          Tampil Elegan di Hari Spesial Tanpa Takut Bentrok Jadwal
+          Sewa untuk Momen Spesial atau Beli Koleksi Jas Milik Pribadi
         </h2>
         <p class="text-slate-300 text-base leading-relaxed">
-          Pilih satu atau beberapa jas dan ukuran sesuai kebutuhan Anda di HPJAS dengan minimal sewa 2 hari. Sistem mengecek ketersediaan tanggal secara otomatis dan menghitung total sewa serta DP secara real-time.
+          HPJAS menyediakan katalog terpisah untuk penyewaan jas (minimal 2 hari) dan pembelian jas langsung. Pilih item dari katalog yang Anda butuhkan dan hitung total biaya secara otomatis.
         </p>
         <div class="pt-2 flex flex-wrap gap-3">
-          <a href="#booking" class="bg-amber-400 text-slate-950 font-semibold px-6 py-3 rounded-lg hover:bg-amber-300 transition">
-            Cek Tanggal &amp; Booking
+          <a href="#katalog-sewa" class="bg-amber-400 text-slate-950 font-semibold px-5 py-3 rounded-lg hover:bg-amber-300 transition">
+            Katalog Sewa
           </a>
-          <a href="#katalog" class="border border-slate-600 text-white px-6 py-3 rounded-lg hover:border-amber-400 hover:text-amber-300 transition">
-            Lihat Koleksi
+          <a href="#katalog-beli" class="bg-emerald-500 text-slate-950 font-semibold px-5 py-3 rounded-lg hover:bg-emerald-400 transition">
+            Katalog Pembelian
           </a>
         </div>
       </div>
       <div class="bg-slate-900/80 border border-slate-700/70 rounded-2xl p-6 space-y-3">
-        <h3 class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Ketentuan Sewa HPJAS</h3>
+        <h3 class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Layanan HPJAS</h3>
         <ul class="space-y-2.5 text-sm text-slate-200">
-          <li>• Minimal sewa 2 hari (harga tertera berlaku per 2 hari).</li>
-          <li>• Bisa booking beberapa item sekaligus (berbeda jas, ukuran, atau tanggal).</li>
-          <li>• Pengecekan bentrok tanggal otomatis termasuk persiapan &amp; laundry.</li>
+          <li>• <strong>Katalog Sewa:</strong> Tarif per 2 hari, minimal sewa 2 hari, otomatis mengunci persiapan &amp; laundry.</li>
+          <li>• <strong>Katalog Pembelian:</strong> Pembelian putus per item &amp; ukuran dengan kalkulasi total otomatis.</li>
+          <li>• <strong>Invoice WhatsApp:</strong> Rincian pesanan otomatis tersusun untuk dikirim ke WhatsApp.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="katalog" class="max-w-6xl mx-auto px-4 py-14">
-    <div class="mb-8">
-      <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Koleksi Pilihan</span>
-      <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Katalog Persewaan Jas HPJAS</h2>
-      <p class="text-slate-600 text-sm mt-1">Harga sewa tertera per 2 hari dengan minimal sewa 2 hari. Klik "Pilih Jas Ini" untuk mengisi form booking.</p>
+  <!-- Katalog Terpisah 1: Persewaan -->
+  <section id="katalog-sewa" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Layanan Penyewaan</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Katalog Sewa Jas HPJAS</h2>
+        <p class="text-slate-600 text-sm mt-1">Harga sewa tertera per 2 hari dengan minimal sewa 2 hari. Klik "Sewa Jas Ini" untuk mengisi form.</p>
+      </div>
     </div>
 
-    <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <p class="text-sm text-slate-500">Memuat katalog jas...</p>
+    <div id="rentalCatalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <p class="text-sm text-slate-500">Memuat katalog sewa...</p>
+    </div>
+  </section>
+
+  <!-- Katalog Terpisah 2: Pembelian -->
+  <section id="katalog-beli" class="max-w-6xl mx-auto px-4 py-12 border-t border-slate-200">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-emerald-700 font-semibold">Layanan Pembelian</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Katalog Pembelian Jas HPJAS</h2>
+        <p class="text-slate-600 text-sm mt-1">Koleksi khusus untuk pembelian langsung. Klik "Beli Jas Ini" untuk menambahkan ke daftar pembelian.</p>
+      </div>
+    </div>
+
+    <div id="purchaseCatalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <p class="text-sm text-slate-500">Memuat katalog pembelian...</p>
     </div>
   </section>
 
   <section id="booking" class="bg-white border-t border-slate-200 py-14 px-4">
     <div class="max-w-4xl mx-auto">
       <div class="mb-8 text-center">
-        <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Reservasi Online</span>
-        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Form Booking &amp; Kalkulasi Biaya</h2>
+        <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Transaksi Online</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Form Sewa &amp; Pembelian</h2>
         <p class="text-slate-600 text-sm mt-1">
-          Minimal sewa 2 hari. Tambahkan satu atau beberapa item jas ke daftar booking lalu lengkapi data penyewa.
+          Pilih mode <strong>Sewa</strong> atau <strong>Pembelian</strong>, tambahkan item ke daftar, lalu lengkapi data pelanggan.
         </p>
       </div>
 
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-6">
+        <!-- Switch Mode: Sewa vs Pembelian -->
+        <div class="flex rounded-xl bg-slate-200/80 p-1 gap-1">
+          <button
+            type="button"
+            id="modeRentalTab"
+            onclick="switchTransactionMode('RENTAL')"
+            class="flex-1 py-2.5 px-4 rounded-lg text-sm font-bold bg-slate-950 text-amber-400 transition"
+          >
+            Mode Sewa (Min. 2 Hari)
+          </button>
+          <button
+            type="button"
+            id="modePurchaseTab"
+            onclick="switchTransactionMode('PURCHASE')"
+            class="flex-1 py-2.5 px-4 rounded-lg text-sm font-bold text-slate-700 hover:bg-white/70 transition"
+          >
+            Mode Pembelian (Beli Putus)
+          </button>
+        </div>
+
         <!-- Form Tambah Item -->
         <div class="space-y-4 pb-6 border-b border-slate-200">
           <div class="grid sm:grid-cols-2 gap-4">
@@ -101,30 +140,62 @@
             </div>
           </div>
 
-          <!-- Ringkasan Tarif per 2 Hari & Kalkulasi Durasi Item -->
-          <div class="grid sm:grid-cols-3 gap-3 bg-white border border-slate-200 rounded-xl p-3.5 text-sm">
-            <div>
-              <span class="block text-xs text-slate-500">Harga Sewa / 2 Hari</span>
-              <span id="selectedRentalPrice" class="font-bold text-slate-900">Rp0 / 2 hari</span>
+          <!-- Panel Input Khusus Mode Sewa -->
+          <div id="rentalFieldsBox" class="space-y-4">
+            <div class="grid sm:grid-cols-3 gap-3 bg-white border border-slate-200 rounded-xl p-3.5 text-sm">
+              <div>
+                <span class="block text-xs text-slate-500">Harga Sewa / 2 Hari</span>
+                <span id="selectedRentalPrice" class="font-bold text-slate-900">Rp0 / 2 hari</span>
+              </div>
+              <div>
+                <span class="block text-xs text-slate-500">DP / 2 Hari</span>
+                <span id="selectedDpPrice" class="font-bold text-amber-700">Rp0 / 2 hari</span>
+              </div>
+              <div>
+                <span class="block text-xs text-slate-500">Estimasi Item (Min. 2 Hari)</span>
+                <span id="selectedItemEstimate" class="font-bold text-slate-900">-</span>
+              </div>
             </div>
-            <div>
-              <span class="block text-xs text-slate-500">DP / 2 Hari</span>
-              <span id="selectedDpPrice" class="font-bold text-amber-700">Rp0 / 2 hari</span>
-            </div>
-            <div>
-              <span class="block text-xs text-slate-500">Estimasi Item (Min. 2 Hari)</span>
-              <span id="selectedItemEstimate" class="font-bold text-slate-900">-</span>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="startDate" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Mulai Sewa</label>
+                <input type="date" id="startDate" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label for="endDate" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Selesai Sewa (Min. 2 Hari)</label>
+                <input type="date" id="endDate" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" />
+              </div>
             </div>
           </div>
 
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="startDate" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Mulai Sewa</label>
-              <input type="date" id="startDate" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" />
+          <!-- Panel Input Khusus Mode Pembelian -->
+          <div id="purchaseFieldsBox" class="hidden space-y-4">
+            <div class="grid sm:grid-cols-3 gap-3 bg-white border border-emerald-200 rounded-xl p-3.5 text-sm">
+              <div>
+                <span class="block text-xs text-slate-500">Harga Beli / Unit</span>
+                <span id="selectedBuyUnitPrice" class="font-bold text-slate-900">Rp0</span>
+              </div>
+              <div>
+                <span class="block text-xs text-slate-500">Jumlah Unit</span>
+                <span id="selectedBuyQtyLabel" class="font-bold text-emerald-700">1 unit</span>
+              </div>
+              <div>
+                <span class="block text-xs text-slate-500">Subtotal Pembelian</span>
+                <span id="selectedBuySubtotal" class="font-bold text-slate-900">Rp0</span>
+              </div>
             </div>
+
             <div>
-              <label for="endDate" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Selesai Sewa (Min. 2 Hari)</label>
-              <input type="date" id="endDate" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" />
+              <label for="purchaseQtyInput" class="block text-sm font-medium text-slate-700 mb-1">Jumlah Pembelian (Unit)</label>
+              <input
+                type="number"
+                id="purchaseQtyInput"
+                min="1"
+                value="1"
+                oninput="checkAvailability()"
+                class="w-full sm:w-48 bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm"
+              />
             </div>
           </div>
 
@@ -138,7 +209,7 @@
               disabled
               class="shrink-0 bg-amber-400 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm hover:bg-amber-300 disabled:opacity-50 disabled:cursor-not-allowed transition"
             >
-              + Tambah ke Daftar Booking
+              + Tambah ke Daftar
             </button>
           </div>
         </div>
@@ -146,27 +217,27 @@
         <!-- Daftar Item yang Dipilih & Kalkulasi Total -->
         <div class="space-y-3">
           <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700">
-            Daftar Item Booking (<span id="itemCountLabel">0</span> Item)
+            Daftar Item (<span id="itemCountLabel">0</span> Item)
           </h3>
           <div id="selectedItemsList" class="space-y-2.5">
             <p class="text-sm text-slate-500 bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center">
-              Belum ada item ditambahkan. Pilih tanggal (minimal 2 hari) lalu klik "+ Tambah ke Daftar Booking".
+              Belum ada item ditambahkan. Pilih item lalu klik "+ Tambah ke Daftar".
             </p>
           </div>
 
           <div class="bg-slate-900 text-white rounded-xl p-4 space-y-2 text-sm">
             <div class="flex items-center justify-between text-slate-300">
-              <span>Total Harga Sewa</span>
+              <span>Total Harga (Sewa &amp; Pembelian)</span>
               <span id="totalRentalText" class="font-bold text-white text-base">Rp0</span>
             </div>
             <div class="flex items-center justify-between text-amber-300 pt-2 border-t border-slate-700">
-              <span>Total DP yang Dibayarkan</span>
+              <span>Total Tagihan Awal / DP</span>
               <span id="totalDpText" class="font-bold text-amber-400 text-lg">Rp0</span>
             </div>
           </div>
         </div>
 
-        <!-- Form Penyewa -->
+        <!-- Form Pelanggan -->
         <form id="bookingForm" class="space-y-4 pt-2">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
@@ -184,7 +255,7 @@
             id="submitBookingBtn"
             class="w-full bg-slate-950 text-amber-400 font-semibold py-3 rounded-lg hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed transition"
           >
-            Kunci Semua Jadwal &amp; Booking
+            Proses &amp; Kunci Pesanan
           </button>
         </form>
 
@@ -200,25 +271,38 @@
   <script>
     const SUPABASE_URL = "https://tufripquzmaxudirrtjw.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_RqhWRcwcn6WJgwoir8OJwA_sdpM1w-F";
+    const ADMIN_WHATSAPP_NUMBER = "";
+
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const MIN_RENTAL_DAYS = 2;
     const BILLING_BLOCK_DAYS = 2;
 
-    let suitsCatalog = [];
+    let rentalCatalog = [];
+    let purchaseCatalog = [];
+    let currentMode = "RENTAL";
     let selectedItems = [];
     let currentItemAvailable = false;
 
     document.getElementById("yearNow").textContent = new Date().getFullYear();
 
-    const catalogGrid = document.getElementById("catalogGrid");
+    const rentalCatalogGrid = document.getElementById("rentalCatalogGrid");
+    const purchaseCatalogGrid = document.getElementById("purchaseCatalogGrid");
+    const modeRentalTab = document.getElementById("modeRentalTab");
+    const modePurchaseTab = document.getElementById("modePurchaseTab");
+    const rentalFieldsBox = document.getElementById("rentalFieldsBox");
+    const purchaseFieldsBox = document.getElementById("purchaseFieldsBox");
     const suitSelect = document.getElementById("suitSelect");
     const sizeSelect = document.getElementById("sizeSelect");
     const startDateInput = document.getElementById("startDate");
     const endDateInput = document.getElementById("endDate");
+    const purchaseQtyInput = document.getElementById("purchaseQtyInput");
     const selectedRentalPriceEl = document.getElementById("selectedRentalPrice");
     const selectedDpPriceEl = document.getElementById("selectedDpPrice");
     const selectedItemEstimateEl = document.getElementById("selectedItemEstimate");
+    const selectedBuyUnitPriceEl = document.getElementById("selectedBuyUnitPrice");
+    const selectedBuyQtyLabelEl = document.getElementById("selectedBuyQtyLabel");
+    const selectedBuySubtotalEl = document.getElementById("selectedBuySubtotal");
     const statusText = document.getElementById("availabilityStatus");
     const addItemBtn = document.getElementById("addItemBtn");
     const itemCountLabel = document.getElementById("itemCountLabel");
@@ -233,6 +317,82 @@
       return "Rp" + Number(num || 0).toLocaleString("id-ID");
     }
 
+    function isPurchaseCategory(category) {
+      const cat = String(category || "").trim().toLowerCase();
+      return cat.startsWith("[beli]") || cat.startsWith("beli ") || cat.startsWith("beli-") || cat.startsWith("pembelian");
+    }
+
+    function cleanCategoryLabel(category) {
+      return String(category || "")
+        .replace(/^\[beli\]\s*/i, "")
+        .replace(/^beli\s*[-:]?\s*/i, "")
+        .trim() || "Koleksi Jas";
+    }
+
+    function normalizeWhatsAppPhone(phone) {
+      let digits = String(phone || "").replace(/\D+/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0")) {
+        digits = "62" + digits.slice(1);
+      } else if (digits.startsWith("8")) {
+        digits = "62" + digits;
+      }
+      return digits;
+    }
+
+    function buildInvoiceMessage({ orderCode, customerName, customerPhone, items, totalPrice, totalInitialPay }) {
+      const lines = [
+        "*INVOICE PESANAN HPJAS*",
+        "--------------------------------",
+        `Kode Pesanan: *${orderCode}*`,
+        `Nama Pelanggan: ${customerName}`,
+        `No. WA/HP: ${customerPhone}`,
+        "",
+        "*Rincian Item:*"
+      ];
+
+      items.forEach((p, idx) => {
+        if (p.mode === "PURCHASE") {
+          lines.push(
+            `${idx + 1}. [BELI] *${p.booking_code}* — ${p.suit_name} (Ukuran ${p.size})`,
+            `   Jumlah: ${p.qty} unit | Total Beli: ${formatRupiah(p.total_price)}`
+          );
+        } else {
+          lines.push(
+            `${idx + 1}. [SEWA] *${p.booking_code}* — ${p.suit_name} (Ukuran ${p.size})`,
+            `   Tanggal: ${p.start_date} s/d ${p.end_date} (${p.rental_days} hari)`,
+            `   Sewa: ${formatRupiah(p.total_price)} | DP: ${formatRupiah(p.dp_amount)}`
+          );
+        }
+      });
+
+      lines.push(
+        "--------------------------------",
+        `Total Harga: *${formatRupiah(totalPrice)}*`,
+        `Total Tagihan Awal / DP: *${formatRupiah(totalInitialPay)}*`,
+        "Status: MENUNGGU PEMBAYARAN"
+      );
+
+      if (ADMIN_WHATSAPP_NUMBER) {
+        lines.push(`Konfirmasi Admin HPJAS: +${normalizeWhatsAppPhone(ADMIN_WHATSAPP_NUMBER)}`);
+      }
+
+      return lines.join("\n");
+    }
+
+    window.copyInvoiceText = async function () {
+      const el = document.getElementById("invoiceRawText");
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.value);
+        alert("Teks invoice berhasil disalin!");
+      } catch {
+        el.select();
+        document.execCommand("copy");
+        alert("Teks invoice berhasil disalin!");
+      }
+    };
+
     function calculateRentalDays(startDate, endDate) {
       if (!startDate || !endDate) return 0;
       const [sy, sm, sd] = startDate.split("-").map(Number);
@@ -246,12 +406,7 @@
     function calculateItemPricing(suit, startDate, endDate) {
       const days = calculateRentalDays(startDate, endDate);
       if (!suit || days < MIN_RENTAL_DAYS) {
-        return {
-          days,
-          blocks: 0,
-          rentalPrice: 0,
-          dpAmount: 0
-        };
+        return { days, blocks: 0, rentalPrice: 0, dpAmount: 0 };
       }
       const blocks = Math.ceil(days / BILLING_BLOCK_DAYS);
       return {
@@ -262,9 +417,62 @@
       };
     }
 
-    function getSelectedSuit() {
-      return suitsCatalog.find((s) => s.id === suitSelect.value);
+    function getActiveCatalog() {
+      return currentMode === "PURCHASE" ? purchaseCatalog : rentalCatalog;
     }
+
+    function getSelectedSuit() {
+      const list = getActiveCatalog();
+      return list.find((s) => s.id === suitSelect.value) || null;
+    }
+
+    function populateSuitDropdown(preferredSuitId = "") {
+      const list = getActiveCatalog();
+      suitSelect.innerHTML = "";
+
+      if (list.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = currentMode === "PURCHASE" ? "Belum ada produk pembelian" : "Belum ada produk sewa";
+        suitSelect.appendChild(opt);
+        return;
+      }
+
+      list.forEach((suit) => {
+        const opt = document.createElement("option");
+        opt.value = suit.id;
+        if (currentMode === "PURCHASE") {
+          opt.textContent = `${suit.name} — Beli ${formatRupiah(suit.rentalPrice)}`;
+        } else {
+          opt.textContent = `${suit.name} — ${formatRupiah(suit.rentalPrice)} / 2 hari (DP ${formatRupiah(suit.dpAmount)})`;
+        }
+        suitSelect.appendChild(opt);
+      });
+
+      if (preferredSuitId && list.some((s) => s.id === preferredSuitId)) {
+        suitSelect.value = preferredSuitId;
+      }
+    }
+
+    window.switchTransactionMode = async function (mode, preferredSuitId = "") {
+      currentMode = mode === "PURCHASE" ? "PURCHASE" : "RENTAL";
+
+      if (currentMode === "PURCHASE") {
+        modePurchaseTab.className = "flex-1 py-2.5 px-4 rounded-lg text-sm font-bold bg-emerald-600 text-white transition";
+        modeRentalTab.className = "flex-1 py-2.5 px-4 rounded-lg text-sm font-bold text-slate-700 hover:bg-white/70 transition";
+        rentalFieldsBox.classList.add("hidden");
+        purchaseFieldsBox.classList.remove("hidden");
+      } else {
+        modeRentalTab.className = "flex-1 py-2.5 px-4 rounded-lg text-sm font-bold bg-slate-950 text-amber-400 transition";
+        modePurchaseTab.className = "flex-1 py-2.5 px-4 rounded-lg text-sm font-bold text-slate-700 hover:bg-white/70 transition";
+        purchaseFieldsBox.classList.add("hidden");
+        rentalFieldsBox.classList.remove("hidden");
+      }
+
+      populateSuitDropdown(preferredSuitId);
+      updateSelectedSuitPricePreview();
+      await checkAvailability();
+    };
 
     function updateSelectedSuitPricePreview() {
       const suit = getSelectedSuit();
@@ -272,20 +480,109 @@
         selectedRentalPriceEl.textContent = "Rp0 / 2 hari";
         selectedDpPriceEl.textContent = "Rp0 / 2 hari";
         selectedItemEstimateEl.textContent = "-";
+        selectedBuyUnitPriceEl.textContent = "Rp0";
+        selectedBuyQtyLabelEl.textContent = "0 unit";
+        selectedBuySubtotalEl.textContent = "Rp0";
         return;
       }
-      selectedRentalPriceEl.textContent = `${formatRupiah(suit.rentalPrice)} / 2 hari`;
-      selectedDpPriceEl.textContent = `${formatRupiah(suit.dpAmount)} / 2 hari`;
 
-      const pricing = calculateItemPricing(suit, startDateInput.value, endDateInput.value);
-      if (pricing.days === 0) {
-        selectedItemEstimateEl.textContent = `Min. ${MIN_RENTAL_DAYS} hari`;
-      } else if (pricing.days < MIN_RENTAL_DAYS) {
-        selectedItemEstimateEl.textContent = `${pricing.days} hari (kurang dari min. ${MIN_RENTAL_DAYS} hari)`;
+      if (currentMode === "PURCHASE") {
+        const qty = Math.max(1, Number(purchaseQtyInput.value || 1));
+        const unitPrice = Number(suit.rentalPrice || 0);
+        selectedBuyUnitPriceEl.textContent = formatRupiah(unitPrice);
+        selectedBuyQtyLabelEl.textContent = `${qty} unit`;
+        selectedBuySubtotalEl.textContent = formatRupiah(unitPrice * qty);
       } else {
-        selectedItemEstimateEl.textContent = `${pricing.days} hari (${formatRupiah(pricing.rentalPrice)} | DP ${formatRupiah(pricing.dpAmount)})`;
+        selectedRentalPriceEl.textContent = `${formatRupiah(suit.rentalPrice)} / 2 hari`;
+        selectedDpPriceEl.textContent = `${formatRupiah(suit.dpAmount)} / 2 hari`;
+
+        const pricing = calculateItemPricing(suit, startDateInput.value, endDateInput.value);
+        if (pricing.days === 0) {
+          selectedItemEstimateEl.textContent = `Min. ${MIN_RENTAL_DAYS} hari`;
+        } else if (pricing.days < MIN_RENTAL_DAYS) {
+          selectedItemEstimateEl.textContent = `${pricing.days} hari (kurang dari min. ${MIN_RENTAL_DAYS} hari)`;
+        } else {
+          selectedItemEstimateEl.textContent = `${pricing.days} hari (${formatRupiah(pricing.rentalPrice)} | DP ${formatRupiah(pricing.dpAmount)})`;
+        }
       }
     }
+
+    function renderCatalogs() {
+      rentalCatalogGrid.innerHTML = "";
+      purchaseCatalogGrid.innerHTML = "";
+
+      if (rentalCatalog.length === 0) {
+        rentalCatalogGrid.innerHTML = `<p class="text-sm text-slate-500">Belum ada koleksi sewa tersedia.</p>`;
+      } else {
+        rentalCatalog.forEach((suit) => {
+          const card = document.createElement("article");
+          card.className = "bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col";
+          card.innerHTML = `
+            <img src="${suit.image}" alt="${suit.name}" class="h-52 w-full object-cover bg-slate-200" />
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">${suit.cleanCategory}</span>
+                <h3 class="text-lg font-bold text-slate-900">${suit.name}</h3>
+                <p class="text-sm text-slate-600">${suit.description}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs text-slate-500">Harga Sewa (Min. 2 Hari)</p>
+                  <p class="text-sm font-bold text-slate-900">${formatRupiah(suit.rentalPrice)} <span class="text-xs font-normal text-slate-500">/ 2 hari</span></p>
+                  <p class="text-xs text-amber-700 font-semibold">DP ${formatRupiah(suit.dpAmount)} / 2 hari</p>
+                </div>
+                <button
+                  type="button"
+                  onclick="selectItemFromCatalog('RENTAL', '${suit.id}')"
+                  class="bg-slate-900 text-amber-400 text-xs font-semibold px-3.5 py-2 rounded-lg hover:bg-slate-800 transition"
+                >
+                  Sewa Jas Ini
+                </button>
+              </div>
+            </div>
+          `;
+          rentalCatalogGrid.appendChild(card);
+        });
+      }
+
+      if (purchaseCatalog.length === 0) {
+        purchaseCatalogGrid.innerHTML = `<p class="text-sm text-slate-500">Belum ada koleksi pembelian tersedia. Tambahkan produk dengan kategori "[BELI] ..." di halaman admin.</p>`;
+      } else {
+        purchaseCatalog.forEach((suit) => {
+          const card = document.createElement("article");
+          card.className = "bg-white border border-emerald-200 rounded-2xl overflow-hidden shadow-sm flex flex-col";
+          card.innerHTML = `
+            <img src="${suit.image}" alt="${suit.name}" class="h-52 w-full object-cover bg-slate-200" />
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <span class="text-xs font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">Beli &bull; ${suit.cleanCategory}</span>
+                <h3 class="text-lg font-bold text-slate-900">${suit.name}</h3>
+                <p class="text-sm text-slate-600">${suit.description}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs text-slate-500">Harga Pembelian</p>
+                  <p class="text-base font-bold text-emerald-800">${formatRupiah(suit.rentalPrice)}</p>
+                </div>
+                <button
+                  type="button"
+                  onclick="selectItemFromCatalog('PURCHASE', '${suit.id}')"
+                  class="bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg hover:bg-emerald-600 transition"
+                >
+                  Beli Jas Ini
+                </button>
+              </div>
+            </div>
+          `;
+          purchaseCatalogGrid.appendChild(card);
+        });
+      }
+    }
+
+    window.selectItemFromCatalog = async function (mode, suitId) {
+      await switchTransactionMode(mode, suitId);
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    };
 
     async function loadCatalog() {
       const { data, error } = await supabaseClient
@@ -295,14 +592,17 @@
         .order("created_at", { ascending: true });
 
       if (error) {
-        catalogGrid.innerHTML = `<p class="text-sm text-red-600">Gagal memuat katalog: ${error.message}</p>`;
+        rentalCatalogGrid.innerHTML = `<p class="text-sm text-red-600">Gagal memuat katalog: ${error.message}</p>`;
+        purchaseCatalogGrid.innerHTML = `<p class="text-sm text-red-600">Gagal memuat katalog: ${error.message}</p>`;
         return;
       }
 
-      suitsCatalog = (data || []).map((row) => ({
+      const mapped = (data || []).map((row) => ({
         id: row.id,
         name: row.name,
         category: row.category,
+        cleanCategory: cleanCategoryLabel(row.category),
+        isPurchase: isPurchaseCategory(row.category),
         rentalPrice: row.rental_price,
         dpAmount: row.dp_amount,
         image: row.image,
@@ -317,59 +617,13 @@
         }
       }));
 
-      catalogGrid.innerHTML = "";
-      suitSelect.innerHTML = "";
+      purchaseCatalog = mapped.filter((item) => item.isPurchase);
+      rentalCatalog = mapped.filter((item) => !item.isPurchase);
 
-      if (suitsCatalog.length === 0) {
-        catalogGrid.innerHTML = `<p class="text-sm text-slate-500">Belum ada koleksi jas tersedia.</p>`;
-        return;
-      }
-
-      suitsCatalog.forEach((suit) => {
-        const opt = document.createElement("option");
-        opt.value = suit.id;
-        opt.textContent = `${suit.name} — ${formatRupiah(suit.rentalPrice)} / 2 hari (DP ${formatRupiah(suit.dpAmount)})`;
-        suitSelect.appendChild(opt);
-
-        const card = document.createElement("article");
-        card.className = "bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col";
-        card.innerHTML = `
-          <img src="${suit.image}" alt="${suit.name}" class="h-52 w-full object-cover bg-slate-200" />
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">${suit.category}</span>
-              <h3 class="text-lg font-bold text-slate-900">${suit.name}</h3>
-              <p class="text-sm text-slate-600">${suit.description}</p>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <div>
-                <p class="text-xs text-slate-500">Harga Sewa (Min. 2 Hari)</p>
-                <p class="text-sm font-bold text-slate-900">${formatRupiah(suit.rentalPrice)} <span class="text-xs font-normal text-slate-500">/ 2 hari</span></p>
-                <p class="text-xs text-amber-700 font-semibold">DP ${formatRupiah(suit.dpAmount)} / 2 hari</p>
-              </div>
-              <button
-                type="button"
-                data-suit-id="${suit.id}"
-                class="select-suit-btn bg-slate-900 text-amber-400 text-xs font-semibold px-3.5 py-2 rounded-lg hover:bg-slate-800 transition"
-              >
-                Pilih Jas Ini
-              </button>
-            </div>
-          </div>
-        `;
-        catalogGrid.appendChild(card);
-      });
-
-      document.querySelectorAll(".select-suit-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          suitSelect.value = btn.getAttribute("data-suit-id");
-          updateSelectedSuitPricePreview();
-          document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-          checkAvailability();
-        });
-      });
-
+      renderCatalogs();
+      populateSuitDropdown();
       updateSelectedSuitPricePreview();
+      await checkAvailability();
     }
 
     const todayStr = new Date().toISOString().split("T")[0];
@@ -380,6 +634,29 @@
       return aStart <= bEnd && aEnd >= bStart;
     }
 
+    async function getRemainingPurchaseStock(suit, size, qtyNeeded) {
+      const totalStock = Number(suit.stockPerSize[size] || 0);
+      if (totalStock <= 0) return 0;
+
+      // Hitung pembelian/booking aktif untuk suit & ukuran ini
+      const { data: rows } = await supabaseClient
+        .from("bookings")
+        .select("id, status, booking_code")
+        .eq("suit_id", suit.id)
+        .eq("size", size);
+
+      const usedInDb = (rows || []).filter((r) => {
+        const st = String(r.status || "").toUpperCase();
+        return st !== "BATAL" && st !== "CANCELLED";
+      }).length;
+
+      const usedInCart = selectedItems
+        .filter((item) => item.mode === "PURCHASE" && item.suit_id === suit.id && item.size === size)
+        .reduce((sum, item) => sum + Number(item.qty || 1), 0);
+
+      return totalStock - usedInDb - usedInCart - Number(qtyNeeded || 1);
+    }
+
     async function checkAvailability() {
       updateSelectedSuitPricePreview();
       currentItemAvailable = false;
@@ -387,10 +664,32 @@
 
       const suit = getSelectedSuit();
       const size = sizeSelect.value;
+
+      if (!suit) {
+        statusText.textContent = "Tidak tersedia";
+        statusText.className = "text-sm font-medium text-red-600";
+        return false;
+      }
+
+      if (currentMode === "PURCHASE") {
+        const qty = Math.max(1, Number(purchaseQtyInput.value || 1));
+        const sisa = await getRemainingPurchaseStock(suit, size, qty);
+        if (sisa < 0) {
+          statusText.textContent = "Tidak tersedia";
+          statusText.className = "text-sm font-medium text-red-600";
+          return false;
+        }
+        statusText.textContent = "Tersedia";
+        statusText.className = "text-sm font-medium text-emerald-700";
+        currentItemAvailable = true;
+        addItemBtn.disabled = false;
+        return true;
+      }
+
       const startDate = startDateInput.value;
       const endDate = endDateInput.value;
 
-      if (!suit || !startDate || !endDate) {
+      if (!startDate || !endDate) {
         statusText.textContent = "Silakan pilih tanggal mulai dan tanggal selesai (minimal sewa 2 hari).";
         statusText.className = "text-sm font-medium text-slate-600";
         return false;
@@ -427,6 +726,7 @@
 
       const alreadyInCart = selectedItems.filter(
         (item) =>
+          item.mode === "RENTAL" &&
           item.suit_id === suit.id &&
           item.size === size &&
           datesOverlap(item.start_date, item.end_date, startDate, endDate)
@@ -451,16 +751,16 @@
     function renderSelectedItems() {
       itemCountLabel.textContent = String(selectedItems.length);
 
-      const totalRental = selectedItems.reduce((sum, item) => sum + Number(item.rental_price || 0), 0);
-      const totalDp = selectedItems.reduce((sum, item) => sum + Number(item.dp_amount || 0), 0);
+      const totalPrice = selectedItems.reduce((sum, item) => sum + Number(item.total_price || 0), 0);
+      const totalInitialPay = selectedItems.reduce((sum, item) => sum + Number(item.dp_amount || 0), 0);
 
-      totalRentalText.textContent = formatRupiah(totalRental);
-      totalDpText.textContent = formatRupiah(totalDp);
+      totalRentalText.textContent = formatRupiah(totalPrice);
+      totalDpText.textContent = formatRupiah(totalInitialPay);
 
       if (selectedItems.length === 0) {
         selectedItemsList.innerHTML = `
           <p class="text-sm text-slate-500 bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center">
-            Belum ada item ditambahkan. Pilih tanggal (minimal 2 hari) lalu klik "+ Tambah ke Daftar Booking".
+            Belum ada item ditambahkan. Pilih item lalu klik "+ Tambah ke Daftar".
           </p>
         `;
         return;
@@ -468,15 +768,26 @@
 
       selectedItemsList.innerHTML = "";
       selectedItems.forEach((item, index) => {
+        const isBuy = item.mode === "PURCHASE";
+        const badge = isBuy
+          ? `<span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">BELI (${item.qty} unit)</span>`
+          : `<span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">SEWA (${item.rental_days} hari)</span>`;
+
+        const metaLine = isBuy
+          ? `Pembelian langsung &bull; Ukuran ${item.size}`
+          : `Periode: ${item.start_date} s/d ${item.end_date} (${item.rental_days} hari)`;
+
+        const priceLine = isBuy
+          ? `Total Beli: <strong class="text-emerald-800">${formatRupiah(item.total_price)}</strong>`
+          : `Sewa: <strong>${formatRupiah(item.total_price)}</strong> &bull; DP: <strong class="text-amber-700">${formatRupiah(item.dp_amount)}</strong>`;
+
         const row = document.createElement("div");
         row.className = "flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-3.5 text-sm";
         row.innerHTML = `
           <div>
-            <p class="font-bold text-slate-900">${index + 1}. ${item.suit_name} <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Ukuran ${item.size}</span></p>
-            <p class="text-xs text-slate-500 mt-0.5">Periode: ${item.start_date} s/d ${item.end_date} (${item.rental_days} hari)</p>
-            <p class="text-xs text-slate-700 mt-1">
-              Sewa: <strong>${formatRupiah(item.rental_price)}</strong> &bull; DP: <strong class="text-amber-700">${formatRupiah(item.dp_amount)}</strong>
-            </p>
+            <p class="font-bold text-slate-900">${index + 1}. ${item.suit_name} <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Ukuran ${item.size}</span> ${badge}</p>
+            <p class="text-xs text-slate-500 mt-0.5">${metaLine}</p>
+            <p class="text-xs text-slate-700 mt-1">${priceLine}</p>
           </div>
           <button
             type="button"
@@ -501,19 +812,42 @@
       if (!ok || !currentItemAvailable) return;
 
       const suit = getSelectedSuit();
-      const pricing = calculateItemPricing(suit, startDateInput.value, endDateInput.value);
-      if (pricing.days < MIN_RENTAL_DAYS) return;
+      if (!suit) return;
 
-      selectedItems.push({
-        suit_id: suit.id,
-        suit_name: suit.name,
-        size: sizeSelect.value,
-        start_date: startDateInput.value,
-        end_date: endDateInput.value,
-        rental_days: pricing.days,
-        rental_price: pricing.rentalPrice,
-        dp_amount: pricing.dpAmount
-      });
+      if (currentMode === "PURCHASE") {
+        const qty = Math.max(1, Number(purchaseQtyInput.value || 1));
+        const unitPrice = Number(suit.rentalPrice || 0);
+        const subtotal = unitPrice * qty;
+
+        selectedItems.push({
+          mode: "PURCHASE",
+          suit_id: suit.id,
+          suit_name: suit.name,
+          size: sizeSelect.value,
+          qty,
+          start_date: todayStr,
+          end_date: todayStr,
+          rental_days: 0,
+          total_price: subtotal,
+          dp_amount: subtotal
+        });
+      } else {
+        const pricing = calculateItemPricing(suit, startDateInput.value, endDateInput.value);
+        if (pricing.days < MIN_RENTAL_DAYS) return;
+
+        selectedItems.push({
+          mode: "RENTAL",
+          suit_id: suit.id,
+          suit_name: suit.name,
+          size: sizeSelect.value,
+          qty: 1,
+          start_date: startDateInput.value,
+          end_date: endDateInput.value,
+          rental_days: pricing.days,
+          total_price: pricing.rentalPrice,
+          dp_amount: pricing.dpAmount
+        });
+      }
 
       renderSelectedItems();
       await checkAvailability();
@@ -530,7 +864,7 @@
       if (selectedItems.length === 0) {
         bookingResult.innerHTML = `
           <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
-            Silakan tambahkan minimal 1 item ke daftar booking terlebih dahulu.
+            Silakan tambahkan minimal 1 item ke daftar terlebih dahulu.
           </div>
         `;
         return;
@@ -538,34 +872,60 @@
 
       submitBtn.disabled = true;
 
+      const allCatalog = [...rentalCatalog, ...purchaseCatalog];
+
       for (const item of selectedItems) {
-        if (calculateRentalDays(item.start_date, item.end_date) < MIN_RENTAL_DAYS) {
-          bookingResult.innerHTML = `
-            <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
-              Minimal sewa adalah ${MIN_RENTAL_DAYS} hari untuk setiap item.
-            </div>
-          `;
-          submitBtn.disabled = false;
-          return;
-        }
+        const suitObj = allCatalog.find((s) => s.id === item.suit_id);
+        const totalStock = suitObj ? Number(suitObj.stockPerSize[item.size] || 0) : 0;
 
-        const { data: bookedCount, error } = await supabaseClient.rpc("get_booked_count", {
-          p_suit_id: item.suit_id,
-          p_size: item.size,
-          p_start_date: item.start_date,
-          p_end_date: item.end_date
-        });
-        const suitObj = suitsCatalog.find((s) => s.id === item.suit_id);
-        const totalStock = suitObj ? (suitObj.stockPerSize[item.size] || 0) : 0;
+        if (item.mode === "PURCHASE") {
+          const { data: rows } = await supabaseClient
+            .from("bookings")
+            .select("status")
+            .eq("suit_id", item.suit_id)
+            .eq("size", item.size);
 
-        if (error || (totalStock - Number(bookedCount || 0)) <= 0) {
-          bookingResult.innerHTML = `
-            <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
-              Salah satu item (${item.suit_name} ukuran ${item.size}) tidak tersedia pada tanggal tersebut. Silakan periksa kembali.
-            </div>
-          `;
-          submitBtn.disabled = false;
-          return;
+          const usedInDb = (rows || []).filter((r) => {
+            const st = String(r.status || "").toUpperCase();
+            return st !== "BATAL" && st !== "CANCELLED";
+          }).length;
+
+          if (totalStock - usedInDb < Number(item.qty || 1)) {
+            bookingResult.innerHTML = `
+              <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+                Stok pembelian untuk ${item.suit_name} (ukuran ${item.size}) tidak mencukupi.
+              </div>
+            `;
+            submitBtn.disabled = false;
+            return;
+          }
+        } else {
+          if (calculateRentalDays(item.start_date, item.end_date) < MIN_RENTAL_DAYS) {
+            bookingResult.innerHTML = `
+              <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+                Minimal sewa adalah ${MIN_RENTAL_DAYS} hari untuk setiap item sewa.
+              </div>
+            `;
+            submitBtn.disabled = false;
+            return;
+          }
+
+          const { data: bookedCount, error } = await supabaseClient.rpc("get_booked_count", {
+            p_suit_id: item.suit_id,
+            p_size: item.size,
+            p_start_date: item.start_date,
+            p_end_date: item.end_date
+          });
+
+          if (error || (totalStock - Number(bookedCount || 0)) <= 0) {
+            bookingResult.innerHTML = `
+              <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+                Salah satu item sewa (${item.suit_name} ukuran ${item.size}) tidak tersedia pada tanggal tersebut.
+              </div>
+            `;
+            submitBtn.disabled = false;
+            return;
+          }
         }
       }
 
@@ -573,57 +933,110 @@
       const customerPhone = document.getElementById("customerPhone").value.trim();
       const orderCode = "HPJAS-" + Math.random().toString(36).substring(2, 8).toUpperCase();
 
-      const payloads = selectedItems.map((item, idx) => ({
-        booking_code: selectedItems.length > 1 ? `${orderCode}-${idx + 1}` : orderCode,
-        suit_id: item.suit_id,
-        suit_name: item.suit_name,
-        size: item.size,
-        start_date: item.start_date,
-        end_date: item.end_date,
-        customer_name: customerName,
-        customer_phone: customerPhone,
-        dp_amount: item.dp_amount,
-        status: "PENDING_PAYMENT"
-      }));
+      const payloads = [];
+      let itemCounter = 0;
+
+      selectedItems.forEach((item) => {
+        const copies = item.mode === "PURCHASE" ? Math.max(1, Number(item.qty || 1)) : 1;
+        for (let c = 0; c < copies; c += 1) {
+          itemCounter += 1;
+          const totalItemsCount = selectedItems.reduce(
+            (sum, it) => sum + (it.mode === "PURCHASE" ? Math.max(1, Number(it.qty || 1)) : 1),
+            0
+          );
+          payloads.push({
+            booking_code: totalItemsCount > 1 ? `${orderCode}-${itemCounter}` : orderCode,
+            suit_id: item.suit_id,
+            suit_name: item.mode === "PURCHASE" ? `[BELI] ${item.suit_name}` : item.suit_name,
+            size: item.size,
+            start_date: item.start_date,
+            end_date: item.end_date,
+            customer_name: customerName,
+            customer_phone: customerPhone,
+            dp_amount: Math.round(Number(item.dp_amount || 0) / copies),
+            status: "PENDING_PAYMENT"
+          });
+        }
+      });
 
       const { error } = await supabaseClient.from("bookings").insert(payloads);
 
       if (error) {
         bookingResult.innerHTML = `
           <div class="p-4 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
-            Gagal menyimpan booking: ${error.message}
+            Gagal menyimpan pesanan: ${error.message}
           </div>
         `;
         submitBtn.disabled = false;
         return;
       }
 
-      const totalRental = selectedItems.reduce((sum, item) => sum + Number(item.rental_price || 0), 0);
-      const totalDp = selectedItems.reduce((sum, item) => sum + Number(item.dp_amount || 0), 0);
+      const totalPrice = selectedItems.reduce((sum, item) => sum + Number(item.total_price || 0), 0);
+      const totalInitialPay = selectedItems.reduce((sum, item) => sum + Number(item.dp_amount || 0), 0);
 
-      const itemsHtml = payloads
-        .map(
-          (p, i) =>
-            `<li>• <strong>${p.booking_code}</strong>: ${p.suit_name} (${p.size}) — ${p.start_date} s/d ${p.end_date} (${selectedItems[i].rental_days} hari) | Sewa ${formatRupiah(selectedItems[i].rental_price)} | DP ${formatRupiah(p.dp_amount)}</li>`
-        )
+      const summaryRowsForWa = selectedItems.map((item, idx) => ({
+        ...item,
+        booking_code: selectedItems.length > 1 ? `${orderCode}-${idx + 1}` : orderCode
+      }));
+
+      const invoiceText = buildInvoiceMessage({
+        orderCode,
+        customerName,
+        customerPhone,
+        items: summaryRowsForWa,
+        totalPrice,
+        totalInitialPay
+      });
+
+      const waPhone = normalizeWhatsAppPhone(customerPhone);
+      const waUrl = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(invoiceText)}`
+        : `https://wa.me/?text=${encodeURIComponent(invoiceText)}`;
+
+      const itemsHtml = summaryRowsForWa
+        .map((p) => {
+          if (p.mode === "PURCHASE") {
+            return `<li>• <strong>${p.booking_code}</strong> [BELI]: ${p.suit_name} (${p.size}) — ${p.qty} unit | Total ${formatRupiah(p.total_price)}</li>`;
+          }
+          return `<li>• <strong>${p.booking_code}</strong> [SEWA]: ${p.suit_name} (${p.size}) — ${p.start_date} s/d ${p.end_date} (${p.rental_days} hari) | Sewa ${formatRupiah(p.total_price)} | DP ${formatRupiah(p.dp_amount)}</li>`;
+        })
         .join("");
 
       bookingResult.innerHTML = `
-        <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-2 text-sm">
-          <p class="font-bold text-base text-emerald-800">Semua Jadwal Berhasil Dikunci di HPJAS!</p>
+        <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-3 text-sm">
+          <p class="font-bold text-base text-emerald-800">Pesanan Berhasil Tercatat di HPJAS!</p>
           <p><strong>Kode Pesanan Utama:</strong> ${orderCode}</p>
-          <p><strong>Penyewa:</strong> ${customerName} (${customerPhone})</p>
+          <p><strong>Pelanggan:</strong> ${customerName} (${customerPhone})</p>
           <ul class="space-y-1 pt-1">${itemsHtml}</ul>
           <div class="pt-2 border-t border-emerald-200">
-            <p><strong>Total Harga Sewa:</strong> ${formatRupiah(totalRental)}</p>
-            <p><strong>Total DP:</strong> ${formatRupiah(totalDp)}</p>
+            <p><strong>Total Harga:</strong> ${formatRupiah(totalPrice)}</p>
+            <p><strong>Total Tagihan Awal / DP:</strong> ${formatRupiah(totalInitialPay)}</p>
           </div>
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <a
+              href="${waUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 rounded-lg transition"
+            >
+              Kirim Invoice ke WhatsApp
+            </a>
+            <button
+              type="button"
+              onclick="copyInvoiceText()"
+              class="inline-flex items-center justify-center bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-semibold px-4 py-2.5 rounded-lg transition"
+            >
+              Salin Teks Invoice
+            </button>
+          </div>
+          <textarea id="invoiceRawText" class="sr-only" readonly>${invoiceText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</textarea>
         </div>
       `;
 
       selectedItems = [];
       renderSelectedItems();
       bookingForm.reset();
+      purchaseQtyInput.value = "1";
       submitBtn.disabled = false;
       await checkAvailability();
     });
