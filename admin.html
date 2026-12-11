@@ -49,146 +49,143 @@
     </section>
 
     <!-- Dashboard Pemilik -->
-    <section id="dashboardSection" class="hidden space-y-10">
-      <!-- Baris Utama: Daftar Booking Masuk (Kiri) & Kolom Invoice + Rekap Uang Masuk (Kanan) -->
+    <section id="dashboardSection" class="hidden space-y-8">
+      <!-- Baris Atas: Rekap Keuangan (Kiri) & Kolom Invoice Admin ke Pelanggan (Kanan) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Daftar Booking Masuk (Tanpa Scroll Ke Samping) -->
-        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-lg font-bold">Daftar Booking Masuk</h2>
-            <button
-              type="button"
-              onclick="downloadBookingsExcel()"
-              class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"
-            >
-              Download Excel
-            </button>
+        <!-- Jumlah Uang Masuk (Atas Kiri) -->
+        <div id="incomeSummaryCard" class="lg:col-span-5 bg-slate-950 text-white border border-slate-800 rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">Rekap Keuangan</span>
+              <h2 class="text-lg font-bold">Jumlah Uang Masuk</h2>
+            </div>
+            <span id="incomeCountsBadge" class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">
+              0 DP &bull; 0 Lunas
+            </span>
           </div>
 
-          <div class="max-h-[460px] overflow-y-auto border border-slate-200 rounded-xl">
-            <table class="w-full table-fixed text-left border-collapse text-[11px] leading-tight">
-              <thead class="sticky top-0 z-10">
-                <tr class="border-b bg-slate-100 text-[10px] uppercase text-slate-600">
-                  <th class="p-2 w-[15%]">Kode</th>
-                  <th class="p-2 w-[20%]">Jas &amp; Uk</th>
-                  <th class="p-2 w-[14%]">Tanggal</th>
-                  <th class="p-2 w-[18%]">Penyewa</th>
-                  <th class="p-2 w-[12%]">DP</th>
-                  <th class="p-2 w-[10%]">Status</th>
-                  <th class="p-2 w-[11%]">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="bookingsTableBody" class="divide-y bg-white"></tbody>
-            </table>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3">
+              <span class="text-slate-300">Uang Masuk DP</span>
+              <span id="totalDpIncomeText" class="font-bold text-amber-300 text-sm">Rp0</span>
+            </div>
+            <div class="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3">
+              <span class="text-slate-300">Uang Masuk Lunas</span>
+              <span id="totalFullPaidIncomeText" class="font-bold text-emerald-400 text-sm">Rp0</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Total Uang Masuk</span>
+            <span id="grandTotalIncomeText" class="text-xl font-bold text-amber-400">Rp0</span>
           </div>
         </div>
 
-        <!-- Sisi Kanan: Kolom Invoice Admin ke Pelanggan & Jumlah Uang Masuk di Bawahnya -->
-        <div class="lg:col-span-5 space-y-5">
-          <!-- Kolom Invoice Admin ke Pelanggan -->
-          <div id="invoicePanel" class="bg-white border border-amber-400/60 rounded-2xl p-6 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <div>
-                <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Penagihan Resmi Toko</span>
-                <h2 class="text-lg font-bold text-slate-900">Invoice Admin ke Pelanggan</h2>
-              </div>
-              <div class="flex items-center gap-2 text-xs">
-                <label for="invoiceModeSelect" class="font-medium text-slate-600">Status:</label>
-                <select id="invoiceModeSelect" onchange="refreshActiveInvoice()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 font-semibold">
-                  <option value="BELUM_PAYMENT">Belum Payment</option>
-                  <option value="LUNAS_DP">Lunas DP</option>
-                  <option value="LUNAS">Lunas</option>
-                </select>
-              </div>
+        <!-- Kolom Invoice Admin ke Pelanggan (Atas Kanan) -->
+        <div id="invoicePanel" class="lg:col-span-7 bg-white border border-amber-400/60 rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Penagihan Resmi Toko</span>
+              <h2 class="text-lg font-bold text-slate-900">Invoice Admin ke Pelanggan</h2>
             </div>
-
-            <div id="invoiceEmptyState" class="text-sm text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-4">
-              Klik tombol <strong>Invoice</strong> pada baris di <strong>Daftar Booking Masuk</strong> di samping untuk menyusun dan mengirim invoice ke WhatsApp pelanggan.
-            </div>
-
-            <div id="invoiceEditorBox" class="hidden space-y-4">
-              <div class="space-y-3 text-sm">
-                <div>
-                  <label for="invoicePaymentNote" class="block text-xs font-semibold text-slate-600 mb-1">
-                    Info Pembayaran / Catatan Admin (Opsional)
-                  </label>
-                  <input
-                    type="text"
-                    id="invoicePaymentNote"
-                    oninput="refreshActiveInvoice()"
-                    placeholder="Contoh: Transfer BCA 123456789 a/n HPJAS"
-                    class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
-                  />
-                </div>
-                <div>
-                  <label for="invoiceCustomText" class="block text-xs font-semibold text-slate-600 mb-1">
-                    Pratinjau Teks Invoice WhatsApp (Bisa Diedit Sebelum Dikirim)
-                  </label>
-                  <textarea
-                    id="invoiceCustomText"
-                    rows="8"
-                    class="w-full border border-slate-300 rounded-lg p-3 text-xs font-mono bg-slate-50"
-                  ></textarea>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2">
-                <a
-                  id="sendInvoiceWaBtn"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onclick="syncWaLinkBeforeOpen(event)"
-                  class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition"
-                >
-                  Kirim Invoice ke WhatsApp
-                </a>
-                <button
-                  type="button"
-                  onclick="copyAdminInvoice()"
-                  class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-semibold px-4 py-2.5 rounded-lg transition"
-                >
-                  Salin Teks
-                </button>
-                <button
-                  type="button"
-                  onclick="closeInvoicePanel()"
-                  class="inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3.5 py-2.5 rounded-lg transition"
-                >
-                  Tutup
-                </button>
-              </div>
+            <div class="flex items-center gap-2 text-xs">
+              <label for="invoiceModeSelect" class="font-medium text-slate-600">Status:</label>
+              <select id="invoiceModeSelect" onchange="refreshActiveInvoice()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 font-semibold">
+                <option value="BELUM_PAYMENT">Belum Payment</option>
+                <option value="LUNAS_DP">Lunas DP</option>
+                <option value="LUNAS">Lunas</option>
+              </select>
             </div>
           </div>
 
-          <!-- Jumlah Uang Masuk (Dihitung DP & Yang Lunas) di Bawah Kolom Invoice -->
-          <div id="incomeSummaryCard" class="bg-slate-950 text-white border border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+          <div id="invoiceEmptyState" class="text-sm text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-4">
+            Klik tombol <strong>Invoice</strong> pada baris di <strong>Daftar Booking Masuk</strong> di bawah untuk menyusun dan mengirim invoice ke WhatsApp pelanggan.
+          </div>
+
+          <div id="invoiceEditorBox" class="hidden space-y-4">
+            <div class="grid sm:grid-cols-2 gap-3 text-sm">
               <div>
-                <span class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">Rekap Keuangan</span>
-                <h3 class="text-base font-bold">Jumlah Uang Masuk</h3>
+                <label for="invoicePaymentNote" class="block text-xs font-semibold text-slate-600 mb-1">
+                  Info Pembayaran / Catatan Admin (Opsional)
+                </label>
+                <input
+                  type="text"
+                  id="invoicePaymentNote"
+                  oninput="refreshActiveInvoice()"
+                  placeholder="Contoh: Transfer BCA 123456789 a/n HPJAS"
+                  class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+                />
               </div>
-              <span id="incomeCountsBadge" class="text-[11px] bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">
-                0 DP &bull; 0 Lunas
-              </span>
+              <div>
+                <label for="invoiceCustomText" class="block text-xs font-semibold text-slate-600 mb-1">
+                  Pratinjau Teks Invoice WhatsApp (Bisa Diedit Sebelum Dikirim)
+                </label>
+                <textarea
+                  id="invoiceCustomText"
+                  rows="7"
+                  class="w-full border border-slate-300 rounded-lg p-3 text-xs font-mono bg-slate-50"
+                ></textarea>
+              </div>
             </div>
 
-            <div class="space-y-2 text-xs">
-              <div class="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2.5">
-                <span class="text-slate-300">Uang Masuk DP (PAID)</span>
-                <span id="totalDpIncomeText" class="font-bold text-amber-300 text-sm">Rp0</span>
-              </div>
-              <div class="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2.5">
-                <span class="text-slate-300">Uang Masuk Lunas (LUNAS)</span>
-                <span id="totalFullPaidIncomeText" class="font-bold text-emerald-400 text-sm">Rp0</span>
-              </div>
-            </div>
-
-            <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Total Uang Masuk</span>
-              <span id="grandTotalIncomeText" class="text-lg font-bold text-amber-400">Rp0</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                id="sendInvoiceWaBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="syncWaLinkBeforeOpen(event)"
+                class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition"
+              >
+                Kirim Invoice ke WhatsApp
+              </a>
+              <button
+                type="button"
+                onclick="copyAdminInvoice()"
+                class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-semibold px-4 py-2.5 rounded-lg transition"
+              >
+                Salin Teks
+              </button>
+              <button
+                type="button"
+                onclick="closeInvoicePanel()"
+                class="inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3.5 py-2.5 rounded-lg transition"
+              >
+                Tutup
+              </button>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Baris Bawah: Daftar Booking Masuk (Lebar Penuh, Tanpa Scroll Ke Samping) -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-lg font-bold">Daftar Booking Masuk</h2>
+          <button
+            type="button"
+            onclick="downloadBookingsExcel()"
+            class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition"
+          >
+            Download Excel
+          </button>
+        </div>
+
+        <div class="max-h-[460px] overflow-y-auto border border-slate-200 rounded-xl">
+          <table class="w-full table-fixed text-left border-collapse text-xs leading-snug">
+            <thead class="sticky top-0 z-10">
+              <tr class="border-b bg-slate-100 text-[11px] uppercase text-slate-600">
+                <th class="p-2.5 w-[14%]">Kode</th>
+                <th class="p-2.5 w-[22%]">Jas &amp; Ukuran</th>
+                <th class="p-2.5 w-[12%]">Tanggal</th>
+                <th class="p-2.5 w-[19%]">Penyewa &amp; WA</th>
+                <th class="p-2.5 w-[11%]">DP</th>
+                <th class="p-2.5 w-[12%]">Status</th>
+                <th class="p-2.5 w-[10%]">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody" class="divide-y bg-white text-xs"></tbody>
+          </table>
         </div>
       </div>
 
@@ -313,14 +310,20 @@
         .replace(/"/g, "&quot;");
     }
 
-    function isFullPaidStatus(status) {
+    function normalizeBookingStatusValue(status) {
       const st = String(status || "").toUpperCase();
-      return st === "LUNAS" || st === "SETTLED" || st === "PAID_FULL";
+      if (st === "LUNAS" || st === "SETTLED" || st === "PAID_FULL") return "LUNAS";
+      if (st === "DP" || st === "PAID" || st === "DP_PAID" || st === "LUNAS_DP") return "DP";
+      if (st === "BATAL" || st === "CANCELLED" || st === "CANCELED") return "BATAL";
+      return "PENDING";
+    }
+
+    function isFullPaidStatus(status) {
+      return normalizeBookingStatusValue(status) === "LUNAS";
     }
 
     function isDpPaidStatus(status) {
-      const st = String(status || "").toUpperCase();
-      return st === "PAID" || st === "DP_PAID" || st === "LUNAS_DP";
+      return normalizeBookingStatusValue(status) === "DP";
     }
 
     function updateIncomeSummary() {
@@ -355,6 +358,7 @@
       const rowsHtml = bookingsCache
         .map((b, idx) => {
           const days = calculateRentalDays(b.start_date, b.end_date);
+          const normStatus = normalizeBookingStatusValue(b.status);
           return `
             <tr>
               <td>${idx + 1}</td>
@@ -367,7 +371,7 @@
               <td>${escapeHtml(b.customer_name)}</td>
               <td>'${escapeHtml(b.customer_phone)}</td>
               <td>${Number(b.dp_amount || 0)}</td>
-              <td>${escapeHtml(b.status)}</td>
+              <td>${escapeHtml(normStatus)}</td>
             </tr>
           `;
         })
@@ -769,39 +773,43 @@
       tbody.innerHTML = "";
 
       bookingsCache.forEach((b) => {
-        const badgeClass = isFullPaidStatus(b.status)
-          ? "bg-emerald-100 text-emerald-800"
-          : isDpPaidStatus(b.status)
-            ? "bg-blue-100 text-blue-800"
-            : String(b.status || "").toUpperCase() === "CANCELLED"
-              ? "bg-red-100 text-red-800"
-              : "bg-amber-100 text-amber-800";
+        const currentStatus = normalizeBookingStatusValue(b.status);
+        const selectStyle =
+          currentStatus === "LUNAS"
+            ? "bg-emerald-100 text-emerald-900 border-emerald-300"
+            : currentStatus === "DP"
+              ? "bg-blue-100 text-blue-900 border-blue-300"
+              : currentStatus === "BATAL"
+                ? "bg-red-100 text-red-900 border-red-300"
+                : "bg-amber-100 text-amber-900 border-amber-300";
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td class="p-2 font-semibold break-all">${escapeHtml(b.booking_code)}</td>
-          <td class="p-2 break-words">${escapeHtml(b.suit_name)} <span class="text-slate-500">(${escapeHtml(b.size)})</span></td>
-          <td class="p-2">${escapeHtml(formatDateDash(b.start_date))}<br/>${escapeHtml(formatDateDash(b.end_date))}</td>
-          <td class="p-2 break-words">${escapeHtml(b.customer_name)}<br/><span class="text-[10px] text-slate-500 break-all">${escapeHtml(b.customer_phone)}</span></td>
-          <td class="p-2 font-medium break-words">${formatRupiah(b.dp_amount)}</td>
-          <td class="p-2 break-words">
-            <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold ${badgeClass}">${escapeHtml(b.status)}</span>
+          <td class="p-2.5 font-semibold break-all">${escapeHtml(b.booking_code)}</td>
+          <td class="p-2.5 break-words">${escapeHtml(b.suit_name)} <span class="text-slate-500">(${escapeHtml(b.size)})</span></td>
+          <td class="p-2.5">${escapeHtml(formatDateDash(b.start_date))}<br/>${escapeHtml(formatDateDash(b.end_date))}</td>
+          <td class="p-2.5 break-words">${escapeHtml(b.customer_name)}<br/><span class="text-[11px] text-slate-500 break-all">${escapeHtml(b.customer_phone)}</span></td>
+          <td class="p-2.5 font-medium break-words">${formatRupiah(b.dp_amount)}</td>
+          <td class="p-2.5">
+            <select
+              aria-label="Status Booking ${escapeHtml(b.booking_code)}"
+              onchange="updateBookingStatus('${b.id}', this.value)"
+              class="w-full border rounded px-1.5 py-1 text-[11px] font-semibold cursor-pointer ${selectStyle}"
+            >
+              <option value="PENDING" ${currentStatus === "PENDING" ? "selected" : ""}>PENDING</option>
+              <option value="DP" ${currentStatus === "DP" ? "selected" : ""}>DP</option>
+              <option value="LUNAS" ${currentStatus === "LUNAS" ? "selected" : ""}>LUNAS</option>
+              <option value="BATAL" ${currentStatus === "BATAL" ? "selected" : ""}>BATAL</option>
+            </select>
           </td>
-          <td class="p-2">
-            <div class="flex flex-col gap-1">
-              <button type="button" onclick="openInvoiceForBooking('${b.id}')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 text-[10px] font-semibold px-1.5 py-1 rounded text-center">
-                Invoice
-              </button>
-              <button type="button" onclick="updateBookingStatus('${b.id}', 'PAID')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] px-1.5 py-1 rounded text-center">
-                Lunas DP
-              </button>
-              <button type="button" onclick="updateBookingStatus('${b.id}', 'LUNAS')" class="bg-blue-600 hover:bg-blue-500 text-white text-[10px] px-1.5 py-1 rounded text-center">
-                Lunas
-              </button>
-              <button type="button" onclick="updateBookingStatus('${b.id}', 'CANCELLED')" class="bg-red-600 hover:bg-red-500 text-white text-[10px] px-1.5 py-1 rounded text-center">
-                Batal
-              </button>
-            </div>
+          <td class="p-2.5">
+            <button
+              type="button"
+              onclick="openInvoiceForBooking('${b.id}')"
+              class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 text-[11px] font-semibold px-2 py-1.5 rounded text-center"
+            >
+              Invoice
+            </button>
           </td>
         `;
         tbody.appendChild(tr);
@@ -846,6 +854,7 @@
       const { error } = await supabaseClient.from("bookings").update({ status }).eq("id", id);
       if (error) {
         alert("Gagal mengubah status: " + error.message);
+        loadAdminData();
         return;
       }
       loadAdminData();
