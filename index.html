@@ -36,7 +36,7 @@
           Tampil Elegan di Hari Spesial Tanpa Takut Bentrok Jadwal
         </h2>
         <p class="text-slate-300 text-base leading-relaxed">
-          Pilih jas dan ukuran sesuai kebutuhan Anda di HPJAS. Sistem mengecek ketersediaan tanggal secara otomatis dan mengunci jadwal begitu booking tercatat.
+          Pilih jas dan ukuran sesuai kebutuhan Anda di HPJAS. Sistem mengecek ketersediaan tanggal secara otomatis termasuk buffer H-1 persiapan dan H+1 laundry.
         </p>
         <div class="pt-2 flex flex-wrap gap-3">
           <a href="#booking" class="bg-amber-400 text-slate-950 font-semibold px-6 py-3 rounded-lg hover:bg-amber-300 transition">
@@ -51,7 +51,7 @@
         <h3 class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Keunggulan Sistem Booking</h3>
         <ul class="space-y-2.5 text-sm text-slate-200">
           <li>• Pengecekan bentrok tanggal per model &amp; ukuran (S, M, L, XL, XXL, XXXL).</li>
-          <li>• Stok selalu sinkron dengan ketersediaan toko.</li>
+          <li>• Otomatis mengunci H-1 (persiapan) dan H+1 (laundry) pada setiap sewa.</li>
           <li>• Kode booking langsung terbit setelah jadwal dikunci.</li>
         </ul>
       </div>
@@ -75,7 +75,9 @@
       <div class="mb-8 text-center">
         <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Reservasi Online</span>
         <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Form Booking &amp; Kunci Jadwal</h2>
-        <p class="text-slate-600 text-sm mt-1">Pilih jas, ukuran, serta rentang tanggal untuk mengecek ketersediaan stok.</p>
+        <p class="text-slate-600 text-sm mt-1">
+          Setiap booking otomatis menghitung H-1 (persiapan) dan H+1 (laundry) agar stok selalu siap.
+        </p>
       </div>
 
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
@@ -104,15 +106,16 @@
               <input type="date" id="startDate" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" required />
             </div>
             <div>
-              <label for="endDate" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Selesai (Termasuk Laundry)</label>
+              <label for="endDate" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Selesai Sewa</label>
               <input type="date" id="endDate" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" required />
             </div>
           </div>
 
-          <div class="p-3 rounded-lg bg-white border border-slate-200">
+          <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-1">
             <p id="availabilityStatus" class="text-sm font-medium text-slate-600">
               Silakan pilih tanggal mulai dan tanggal selesai untuk mengecek stok.
             </p>
+            <p id="bufferInfo" class="text-xs text-slate-500"></p>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
@@ -159,12 +162,29 @@
     const startDateInput = document.getElementById("startDate");
     const endDateInput = document.getElementById("endDate");
     const statusText = document.getElementById("availabilityStatus");
+    const bufferInfo = document.getElementById("bufferInfo");
     const submitBtn = document.getElementById("submitBookingBtn");
     const bookingForm = document.getElementById("bookingForm");
     const bookingResult = document.getElementById("bookingResult");
 
     function formatRupiah(num) {
       return "Rp" + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function shiftDate(dateStr, days) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + days));
+      return dt.toISOString().split("T")[0];
+    }
+
+    function updateBufferPreview() {
+      const s = startDateInput.value;
+      const e = endDateInput.value;
+      if (!s || !e || e < s) {
+        bufferInfo.textContent = "";
+        return;
+      }
+      bufferInfo.textContent = `Jadwal terkunci termasuk H-1 persiapan & H+1 laundry: ${shiftDate(s, -1)} s/d ${shiftDate(e, 1)}.`;
     }
 
     async function loadCatalog() {
@@ -257,6 +277,7 @@
     }
 
     async function checkAvailability() {
+      updateBufferPreview();
       const suit = getSelectedSuit();
       const size = sizeSelect.value;
       const startDate = startDateInput.value;
@@ -276,7 +297,7 @@
         return { available: false, remaining: 0 };
       }
 
-      statusText.textContent = "Mengecek ketersediaan jadwal...";
+      statusText.textContent = "Mengecek ketersediaan jadwal (termasuk H-1 persiapan & H+1 laundry)...";
       statusText.className = "text-sm font-medium text-slate-600";
 
       const { data: bookedCount, error } = await supabaseClient.rpc("get_booked_count", {
@@ -298,7 +319,7 @@
       const remaining = totalStock - count;
 
       if (remaining <= 0) {
-        statusText.textContent = `Penuh / Terkunci untuk ukuran ${size} pada rentang tanggal tersebut.`;
+        statusText.textContent = `Penuh / Terkunci untuk ukuran ${size} (termasuk buffer H-1 & H+1).`;
         statusText.className = "text-sm font-medium text-red-600";
         submitBtn.disabled = true;
         return { available: false, remaining: 0 };
@@ -323,7 +344,7 @@
       if (!check.available) {
         bookingResult.innerHTML = `
           <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
-            Slot tanggal dan ukuran ini tidak tersedia atau baru saja terisi.
+            Slot tanggal dan ukuran ini tidak tersedia atau bentrok dengan jadwal persiapan/laundry (H-1 / H+1).
           </div>
         `;
         return;
@@ -331,6 +352,8 @@
 
       const suit = getSelectedSuit();
       const bookingCode = "HPJAS-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const lockedStart = shiftDate(startDateInput.value, -1);
+      const lockedEnd = shiftDate(endDateInput.value, 1);
 
       const payload = {
         booking_code: bookingCode,
@@ -363,6 +386,7 @@
           <p><strong>Kode Booking:</strong> ${bookingCode}</p>
           <p><strong>Jas &amp; Ukuran:</strong> ${payload.suit_name} (Ukuran ${payload.size})</p>
           <p><strong>Periode Sewa:</strong> ${payload.start_date} s/d ${payload.end_date}</p>
+          <p><strong>Rentang Terkunci (H-1 Persiapan s/d H+1 Laundry):</strong> ${lockedStart} s/d ${lockedEnd}</p>
           <p><strong>Penyewa:</strong> ${payload.customer_name} (${payload.customer_phone})</p>
           <p><strong>Nominal DP:</strong> ${formatRupiah(payload.dp_amount)}</p>
         </div>
