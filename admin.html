@@ -12,7 +12,7 @@
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen">
   <header class="bg-slate-950 text-white px-4 py-4 border-b border-amber-500/30">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <div>
         <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Panel Pemilik Toko</span>
         <h1 class="text-xl font-bold">HPJAS ADMIN</h1>
@@ -26,7 +26,7 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-8">
+  <main class="max-w-7xl mx-auto px-4 py-8">
     <!-- Form Login Pemilik -->
     <section id="loginSection" class="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
       <h2 class="text-xl font-bold mb-1">Login Pemilik HPJAS</h2>
@@ -50,78 +50,100 @@
 
     <!-- Dashboard Pemilik -->
     <section id="dashboardSection" class="hidden space-y-10">
-      <!-- Panel Invoice Admin ke Pelanggan -->
-      <div id="invoicePanel" class="bg-white border border-amber-400/60 rounded-2xl p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div>
-            <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Penagihan Resmi Toko</span>
-            <h2 class="text-lg font-bold text-slate-900">Invoice Admin ke Pelanggan</h2>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <label for="invoiceModeSelect" class="font-medium text-slate-600">Status Chat Invoice:</label>
-            <select id="invoiceModeSelect" onchange="refreshActiveInvoice()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 font-semibold">
-              <option value="BELUM_PAYMENT">Belum Payment</option>
-              <option value="LUNAS_DP">Lunas DP</option>
-              <option value="LUNAS">Lunas</option>
-            </select>
-          </div>
+      <!-- Baris Utama: Daftar Booking Masuk (Kiri) & Kolom Invoice Admin ke Pelanggan (Kanan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Daftar Booking Masuk -->
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm overflow-x-auto">
+          <h2 class="text-lg font-bold mb-4">Daftar Booking Masuk</h2>
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b bg-slate-50 text-xs uppercase text-slate-600">
+                <th class="p-3">Kode</th>
+                <th class="p-3">Jas &amp; Ukuran</th>
+                <th class="p-3">Tanggal Sewa</th>
+                <th class="p-3">Penyewa &amp; WA</th>
+                <th class="p-3">DP</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody" class="divide-y"></tbody>
+          </table>
         </div>
 
-        <div id="invoiceEmptyState" class="text-sm text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-4">
-          Klik tombol <strong>Invoice</strong> pada salah satu baris di tabel <strong>Daftar Booking Masuk</strong> di bawah untuk menyusun dan mengirim invoice ke WhatsApp pelanggan.
-        </div>
-
-        <div id="invoiceEditorBox" class="hidden space-y-4">
-          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <!-- Kolom Invoice Admin ke Pelanggan (Di Samping Daftar Booking Masuk) -->
+        <div id="invoicePanel" class="lg:col-span-5 bg-white border border-amber-400/60 rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <label for="invoicePaymentNote" class="block text-xs font-semibold text-slate-600 mb-1">
-                Info Pembayaran / Catatan Admin (Opsional)
-              </label>
-              <input
-                type="text"
-                id="invoicePaymentNote"
-                oninput="refreshActiveInvoice()"
-                placeholder="Contoh: Transfer BCA 123456789 a/n HPJAS"
-                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
-              />
+              <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Penagihan Resmi Toko</span>
+              <h2 class="text-lg font-bold text-slate-900">Invoice Admin ke Pelanggan</h2>
             </div>
-            <div>
-              <label for="invoiceCustomText" class="block text-xs font-semibold text-slate-600 mb-1">
-                Pratinjau Teks Invoice WhatsApp (Bisa Diedit Sebelum Dikirim)
-              </label>
-              <textarea
-                id="invoiceCustomText"
-                rows="8"
-                class="w-full border border-slate-300 rounded-lg p-3 text-xs font-mono bg-slate-50"
-              ></textarea>
+            <div class="flex items-center gap-2 text-xs">
+              <label for="invoiceModeSelect" class="font-medium text-slate-600">Status:</label>
+              <select id="invoiceModeSelect" onchange="refreshActiveInvoice()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 font-semibold">
+                <option value="BELUM_PAYMENT">Belum Payment</option>
+                <option value="LUNAS_DP">Lunas DP</option>
+                <option value="LUNAS">Lunas</option>
+              </select>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5">
-            <a
-              id="sendInvoiceWaBtn"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              onclick="syncWaLinkBeforeOpen(event)"
-              class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition"
-            >
-              Kirim Invoice ke WhatsApp Pelanggan
-            </a>
-            <button
-              type="button"
-              onclick="copyAdminInvoice()"
-              class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-semibold px-4 py-2.5 rounded-lg transition"
-            >
-              Salin Teks Invoice
-            </button>
-            <button
-              type="button"
-              onclick="closeInvoicePanel()"
-              class="inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3.5 py-2.5 rounded-lg transition"
-            >
-              Tutup
-            </button>
+          <div id="invoiceEmptyState" class="text-sm text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-4">
+            Klik tombol <strong>Invoice</strong> pada baris di <strong>Daftar Booking Masuk</strong> di samping untuk menyusun dan mengirim invoice ke WhatsApp pelanggan.
+          </div>
+
+          <div id="invoiceEditorBox" class="hidden space-y-4">
+            <div class="space-y-3 text-sm">
+              <div>
+                <label for="invoicePaymentNote" class="block text-xs font-semibold text-slate-600 mb-1">
+                  Info Pembayaran / Catatan Admin (Opsional)
+                </label>
+                <input
+                  type="text"
+                  id="invoicePaymentNote"
+                  oninput="refreshActiveInvoice()"
+                  placeholder="Contoh: Transfer BCA 123456789 a/n HPJAS"
+                  class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label for="invoiceCustomText" class="block text-xs font-semibold text-slate-600 mb-1">
+                  Pratinjau Teks Invoice WhatsApp (Bisa Diedit Sebelum Dikirim)
+                </label>
+                <textarea
+                  id="invoiceCustomText"
+                  rows="9"
+                  class="w-full border border-slate-300 rounded-lg p-3 text-xs font-mono bg-slate-50"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                id="sendInvoiceWaBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="syncWaLinkBeforeOpen(event)"
+                class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition"
+              >
+                Kirim Invoice ke WhatsApp
+              </a>
+              <button
+                type="button"
+                onclick="copyAdminInvoice()"
+                class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-semibold px-4 py-2.5 rounded-lg transition"
+              >
+                Salin Teks
+              </button>
+              <button
+                type="button"
+                onclick="closeInvoicePanel()"
+                class="inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3 py-2.5 rounded-lg transition"
+              >
+                Tutup
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -199,25 +221,6 @@
           </button>
         </div>
         <div id="suitsList" class="space-y-4"></div>
-      </div>
-
-      <!-- Daftar Booking Masuk -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm overflow-x-auto">
-        <h2 class="text-lg font-bold mb-4">Daftar Booking Masuk</h2>
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="border-b bg-slate-50 text-xs uppercase text-slate-600">
-              <th class="p-3">Kode</th>
-              <th class="p-3">Jas &amp; Ukuran</th>
-              <th class="p-3">Tanggal Sewa</th>
-              <th class="p-3">Penyewa &amp; WA</th>
-              <th class="p-3">DP</th>
-              <th class="p-3">Status</th>
-              <th class="p-3">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="bookingsTableBody" class="divide-y"></tbody>
-        </table>
       </div>
     </section>
   </main>
@@ -347,7 +350,6 @@
           "DP telah kami terima dan slot jadwal sudah diamankan. Sisa pelunasan dapat dilakukan sesuai ketentuan toko."
         );
       } else {
-        // BELUM_PAYMENT
         lines.push(
           "*TAGIHAN BOOKING (BELUM PAYMENT) — HPJAS*",
           "--------------------------------",
@@ -385,16 +387,12 @@
       if (!target) return;
 
       const modeSelect = document.getElementById("invoiceModeSelect");
-      if (target.status === "PAID") {
-        modeSelect.value = "LUNAS_DP";
-      } else {
-        modeSelect.value = "BELUM_PAYMENT";
-      }
+      modeSelect.value = target.status === "PAID" ? "LUNAS_DP" : "BELUM_PAYMENT";
 
       document.getElementById("invoiceEmptyState").classList.add("hidden");
       document.getElementById("invoiceEditorBox").classList.remove("hidden");
       refreshActiveInvoice();
-      document.getElementById("invoicePanel").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("invoicePanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
 
     window.closeInvoicePanel = function () {
