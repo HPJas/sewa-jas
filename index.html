@@ -20,6 +20,7 @@
       <nav class="flex flex-wrap items-center gap-4 md:gap-6 text-sm text-slate-300">
         <a href="#katalog-sewa" class="hover:text-amber-400 transition">Katalog Sewa</a>
         <a href="#katalog-beli" class="hover:text-amber-400 transition">Katalog Pembelian</a>
+        <a href="#lokasi-kontak" class="hover:text-amber-400 transition">Lokasi &amp; Kontak</a>
         <a href="#booking" class="bg-amber-400 text-slate-950 font-semibold px-4 py-2 rounded-lg hover:bg-amber-300 transition">
           Sewa &amp; Beli
         </a>
@@ -45,6 +46,9 @@
           </a>
           <a href="#katalog-beli" class="bg-emerald-500 text-slate-950 font-semibold px-5 py-3 rounded-lg hover:bg-emerald-400 transition">
             Katalog Pembelian
+          </a>
+          <a id="heroWaAdminLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-white/10 border border-white/20 text-white font-semibold px-5 py-3 rounded-lg hover:bg-white/20 transition">
+            Chat WA Admin
           </a>
         </div>
       </div>
@@ -264,6 +268,76 @@
     </div>
   </section>
 
+  <!-- Bagian Lokasi Map, Link WA Admin & Link Profil Instagram -->
+  <section id="lokasi-kontak" class="bg-slate-100 border-t border-slate-200 py-14 px-4">
+    <div class="max-w-6xl mx-auto space-y-8">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Kunjungi Toko &amp; Hubungi Kami</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Lokasi Map &amp; Kontak HPJAS</h2>
+        <p class="text-slate-600 text-sm mt-1">
+          Cek lokasi toko pada peta, hubungi admin via WhatsApp, atau kunjungi profil Instagram resmi HPJAS.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <iframe
+            id="storeMapIframe"
+            title="Lokasi Map HPJAS"
+            src="https://www.google.com/maps?q=Pedurungan,Semarang&output=embed"
+            class="w-full h-72 sm:h-80 border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4 text-sm">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Alamat Toko</span>
+              <p class="font-semibold text-slate-900 mt-0.5">HPJAS Store</p>
+              <p class="text-slate-600">Pedurungan, Kota Semarang, Jawa Tengah</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+              <span class="block text-xs uppercase tracking-wider text-slate-400 font-semibold">Tautan Resmi</span>
+              <a
+                id="storeMapExternalLink"
+                href="https://maps.app.goo.gl/LtaZ3wYczuPJba9M6"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-between bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-3 rounded-xl transition"
+              >
+                <span>Buka Lokasi di Google Maps</span>
+                <span>&rarr;</span>
+              </a>
+              <a
+                id="contactWaAdminLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-between bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-3 rounded-xl transition"
+              >
+                <span>WhatsApp Admin HPJAS (0823-2201-0557)</span>
+                <span>&rarr;</span>
+              </a>
+              <a
+                id="contactInstagramLink"
+                href="https://www.instagram.com/hafiz_abimata/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-between bg-gradient-to-r from-amber-500 to-rose-600 hover:opacity-95 text-white font-semibold px-4 py-3 rounded-xl transition"
+              >
+                <span>Profil Instagram (@hafiz_abimata)</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Pop-up Syarat & Ketentuan Sewa -->
   <div id="rentalTermsModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
@@ -314,7 +388,10 @@
   <script>
     const SUPABASE_URL = "https://tufripquzmaxudirrtjw.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_RqhWRcwcn6WJgwoir8OJwA_sdpM1w-F";
-    const ADMIN_WHATSAPP_NUMBER = "";
+    const ADMIN_WHATSAPP_NUMBER = "082322010557";
+    const ADMIN_INSTAGRAM_URL = "https://www.instagram.com/hafiz_abimata/";
+    const STORE_MAP_EMBED_URL = "https://www.google.com/maps?q=Pedurungan,Semarang&output=embed";
+    const STORE_MAP_LINK_URL = "https://maps.app.goo.gl/LtaZ3wYczuPJba9M6";
 
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -328,6 +405,39 @@
     let currentItemAvailable = false;
 
     document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    function normalizeWhatsAppPhone(phone) {
+      let digits = String(phone || "").replace(/\D+/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0")) {
+        digits = "62" + digits.slice(1);
+      } else if (digits.startsWith("8")) {
+        digits = "62" + digits;
+      }
+      return digits;
+    }
+
+    function initContactAndMapLinks() {
+      const normalizedAdminWa = normalizeWhatsAppPhone(ADMIN_WHATSAPP_NUMBER);
+      const defaultWaGreeting = encodeURIComponent("Halo Admin HPJAS, saya ingin bertanya mengenai sewa / pembelian jas.");
+      const adminWaHref = normalizedAdminWa
+        ? `https://wa.me/${normalizedAdminWa}?text=${defaultWaGreeting}`
+        : `https://wa.me/?text=${defaultWaGreeting}`;
+
+      const heroWa = document.getElementById("heroWaAdminLink");
+      const contactWa = document.getElementById("contactWaAdminLink");
+      const contactIg = document.getElementById("contactInstagramLink");
+      const mapIframe = document.getElementById("storeMapIframe");
+      const mapExtLink = document.getElementById("storeMapExternalLink");
+
+      if (heroWa) heroWa.href = adminWaHref;
+      if (contactWa) contactWa.href = adminWaHref;
+      if (contactIg && ADMIN_INSTAGRAM_URL) contactIg.href = ADMIN_INSTAGRAM_URL;
+      if (mapIframe && STORE_MAP_EMBED_URL) mapIframe.src = STORE_MAP_EMBED_URL;
+      if (mapExtLink && STORE_MAP_LINK_URL) mapExtLink.href = STORE_MAP_LINK_URL;
+    }
+
+    initContactAndMapLinks();
 
     const rentalCatalogGrid = document.getElementById("rentalCatalogGrid");
     const purchaseCatalogGrid = document.getElementById("purchaseCatalogGrid");
@@ -373,17 +483,6 @@
         .replace(/^\[beli\]\s*/i, "")
         .replace(/^beli\s*[-:]?\s*/i, "")
         .trim() || "Koleksi Jas";
-    }
-
-    function normalizeWhatsAppPhone(phone) {
-      let digits = String(phone || "").replace(/\D+/g, "");
-      if (!digits) return "";
-      if (digits.startsWith("0")) {
-        digits = "62" + digits.slice(1);
-      } else if (digits.startsWith("8")) {
-        digits = "62" + digits;
-      }
-      return digits;
     }
 
     function buildInvoiceMessage({ orderCode, customerName, customerPhone, items, totalPrice, totalInitialPay }) {
