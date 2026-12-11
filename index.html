@@ -50,7 +50,7 @@
       <div class="bg-slate-900/80 border border-slate-700/70 rounded-2xl p-6 space-y-3">
         <h3 class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Keunggulan Sistem Booking</h3>
         <ul class="space-y-2.5 text-sm text-slate-200">
-          <li>• Pengecekan bentrok tanggal per model &amp; ukuran (S, M, L, XL).</li>
+          <li>• Pengecekan bentrok tanggal per model &amp; ukuran (S, M, L, XL, XXL, XXXL).</li>
           <li>• Stok selalu sinkron dengan ketersediaan toko.</li>
           <li>• Kode booking langsung terbit setelah jadwal dikunci.</li>
         </ul>
@@ -92,6 +92,8 @@
                 <option value="M">M</option>
                 <option value="L" selected>L</option>
                 <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+                <option value="XXXL">XXXL</option>
               </select>
             </div>
           </div>
@@ -186,10 +188,12 @@
         image: row.image,
         description: row.description,
         stockPerSize: {
-          S: row.stock_s,
-          M: row.stock_m,
-          L: row.stock_l,
-          XL: row.stock_xl
+          S: row.stock_s ?? 0,
+          M: row.stock_m ?? 0,
+          L: row.stock_l ?? 0,
+          XL: row.stock_xl ?? 0,
+          XXL: row.stock_xxl ?? 0,
+          XXXL: row.stock_xxxl ?? 0
         }
       }));
 
