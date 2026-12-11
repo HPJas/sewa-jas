@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin HPJAS — Kelola Stok, Produk &amp; Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+  <!-- Header -->
+  <header class="bg-slate-950 text-white px-4 py-4 border-b border-amber-500/30">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Panel Pemilik Toko</span>
+        <h1 class="text-xl font-bold">HPJAS ADMIN</h1>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="index.html" target="_blank" class="text-slate-300 hover:text-amber-400">Lihat Web Pelanggan &rarr;</a>
+        <button id="logoutBtn" class="hidden bg-red-600 hover:bg-red-500 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold">
+          Keluar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Form Login Pemilik -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <section id="loginSection" class="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <h2 class="text-xl font-bold mb-1">Login Pemilik HPJAS</h2>
+      <p class="text-xs text-slate-500 mb-5">Masuk menggunakan akun admin Supabase untuk mengelola katalog, stok, dan booking.</p>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Email Admin</label>
+          <input type="email" id="adminEmail" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Password</label>
+          <input type="password" id="adminPassword" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" required />
+        </div>
+        <p id="loginError" class="text-xs text-red-600"></p>
+        <button type="submit" class="w-full bg-slate-950 text-amber-400 font-semibold py-2.5 rounded-lg hover:bg-slate-800">
+          Masuk ke Dashboard
+        </button>
+      </form>
+    </section>
+
+    <!-- Dashboard Pemilik -->
+    <section id="dashboardSection" class="hidden space-y-10">
+      <!-- Tambah Jenis Jas Baru -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h2 class="text-lg font-bold mb-4">Tambah Jenis Jas Baru</h2>
+        <form id="addSuitForm" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div>
+            <label class="block font-medium mb-1">Nama Jas</label>
+            <input type="text" id="newName" placeholder="Contoh: Royal Cream Suit" class="w-full border rounded-lg px-3 py-2" required />
+          </div>
+          <div>
+            <label class="block font-medium mb-1">Kategori</label>
+            <input type="text" id="newCategory" placeholder="Contoh: Wedding & Formal" class="w-full border rounded-lg px-3 py-2" required />
+          </div>
+          <div>
+            <label class="block font-medium mb-1">URL Foto Jas</label>
+            <input type="url" id="newImage" placeholder="https://..." class="w-full border rounded-lg px-3 py-2" required />
+          </div>
+          <div>
+            <label class="block font-medium mb-1">Harga Sewa (Rp)</label>
+            <input type="number" id="newPrice" value="250000" min="0" class="w-full border rounded-lg px-3 py-2" required />
+          </div>
+          <div>
+            <label class="block font-medium mb-1">Nominal DP (Rp)</label>
+            <input type="number" id="newDp" value="100000" min="1" class="w-full border rounded-lg px-3 py-2" required />
+          </div>
+          <div>
+            <label class="block font-medium mb-1">Deskripsi Singkat</label>
+            <input type="text" id="newDesc" placeholder="Keterangan bahan/kelengkapan" class="w-full border rounded-lg px-3 py-2" required />
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-3 grid grid-cols-4 gap-3 pt-1">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Stok S</label>
+              <input type="number" id="newStockS" value="1" min="0" class="w-full border rounded-lg px-3 py-2" required />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Stok M</label>
+              <input type="number" id="newStockM" value="2" min="0" class="w-full border rounded-lg px-3 py-2" required />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Stok L</label>
+              <input type="number" id="newStockL" value="2" min="0" class="w-full border rounded-lg px-3 py-2" required />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Stok XL</label>
+              <input type="number" id="newStockXL" value="1" min="0" class="w-full border rounded-lg px-3 py-2" required />
+            </div>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-3">
+            <button type="submit" class="bg-slate-950 text-amber-400 font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-800">
+              + Simpan Jenis Jas
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Kelola Stok & Harga Jas -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold">Kelola Stok &amp; Harga Barang</h2>
+          <button onclick="loadAdminData()" class="text-xs bg-slate-200 hover:bg-slate-300 px-3 py-1.5 rounded-lg font-medium">
+            Refresh Data
+          </button>
+        </div>
+        <div id="suitsList" class="space-y-4"></div>
+      </div>
+
+      <!-- Daftar Booking Masuk -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-lg font-bold mb-4">Daftar Booking Masuk</h2>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b bg-slate-50 text-xs uppercase text-slate-600">
+              <th class="p-3">Kode</th>
+              <th class="p-3">Jas &amp; Ukuran</th>
+              <th class="p-3">Tanggal Sewa</th>
+              <th class="p-3">Penyewa &amp; WA</th>
+              <th class="p-3">Status</th>
+              <th class="p-3">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTableBody" class="divide-y"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://tufripquzmaxudirrtjw.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_RqhWRcwcn6WJgwoir8OJwA_sdpM1w-F";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    async function checkSession() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) {
+        loginSection.classList.add("hidden");
+        dashboardSection.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        loadAdminData();
+      } else {
+        loginSection.classList.remove("hidden");
+        dashboardSection.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const errEl = document.getElementById("loginError");
+      errEl.textContent = "";
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = "Login gagal: " + error.message;
+        return;
+      }
+      checkSession();
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await supabaseClient.auth.signOut();
+      checkSession();
+    });
+
+    document.getElementById("addSuitForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newName").value.trim();
+      const slugId = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Math.floor(10 + Math.random() * 90);
+
+      const { error } = await supabaseClient.from("suits").insert([{
+        id: slugId,
+        name,
+        category: document.getElementById("newCategory").value.trim(),
+        image: document.getElementById("newImage").value.trim(),
+        rental_price: Number(document.getElementById("newPrice").value),
+        dp_amount: Number(document.getElementById("newDp").value),
+        description: document.getElementById("newDesc").value.trim(),
+        stock_s: Number(document.getElementById("newStockS").value),
+        stock_m: Number(document.getElementById("newStockM").value),
+        stock_l: Number(document.getElementById("newStockL").value),
+        stock_xl: Number(document.getElementById("newStockXL").value),
+        is_active: true
+      }]);
+
+      if (error) {
+        alert("Gagal menambah jas: " + error.message);
+        return;
+      }
+
+      e.target.reset();
+      loadAdminData();
+    });
+
+    async function loadAdminData() {
+      // Muat daftar jas
+      const { data: suits } = await supabaseClient.from("suits").select("*").order("created_at", { ascending: true });
+      const suitsList = document.getElementById("suitsList");
+      suitsList.innerHTML = "";
+
+      (suits || []).forEach((s) => {
+        const div = document.createElement("div");
+        div.className = "border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3";
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base">${s.name} <span class="text-xs font-normal text-slate-500">(${s.category})</span></h3>
+              <p class="text-xs text-slate-500">ID: ${s.id}</p>
+            </div>
+            <button onclick="deleteSuit('${s.id}')" class="text-xs text-red-600 hover:underline">Hapus Barang</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs">
+            <div>
+              <label class="block text-slate-600 mb-1">Harga Sewa</label>
+              <input type="number" id="price-${s.id}" value="${s.rental_price}" class="w-full bg-white border rounded px-2 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-600 mb-1">Nominal DP</label>
+              <input type="number" id="dp-${s.id}" value="${s.dp_amount}" class="w-full bg-white border rounded px-2 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-600 mb-1">Stok S</label>
+              <input type="number" id="s-${s.id}" value="${s.stock_s}" min="0" class="w-full bg-white border rounded px-2 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-600 mb-1">Stok M</label>
+              <input type="number" id="m-${s.id}" value="${s.stock_m}" min="0" class="w-full bg-white border rounded px-2 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-600 mb-1">Stok L</label>
+              <input type="number" id="l-${s.id}" value="${s.stock_l}" min="0" class="w-full bg-white border rounded px-2 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-600 mb-1">Stok XL</label>
+              <input type="number" id="xl-${s.id}" value="${s.stock_xl}" min="0" class="w-full bg-white border rounded px-2 py-1.5" />
+            </div>
+          </div>
+          <button onclick="updateSuit('${s.id}')" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold px-4 py-2 rounded-lg">
+            Simpan Perubahan Stok &amp; Harga
+          </button>
+        `;
+        suitsList.appendChild(div);
+      });
+
+      // Muat daftar booking
+      const { data: bookings } = await supabaseClient.from("bookings").select("*").order("created_at", { ascending: false });
+      const tbody = document.getElementById("bookingsTableBody");
+      tbody.innerHTML = "";
+
+      (bookings || []).forEach((b) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="p-3 font-semibold">${b.booking_code}</td>
+          <td class="p-3">${b.suit_name} (${b.size})</td>
+          <td class="p-3">${b.start_date} s/d ${b.end_date}</td>
+          <td class="p-3">${b.customer_name}<br/><span class="text-xs text-slate-500">${b.customer_phone}</span></td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded text-xs font-semibold ${
+              b.status === "PAID" ? "bg-emerald-100 text-emerald-800" :
+              b.status === "CANCELLED" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800"
+            }">${b.status}</span>
+          </td>
+          <td class="p-3 space-x-1">
+            <button onclick="updateBookingStatus('${b.id}', 'PAID')" class="bg-emerald-600 text-white text-xs px-2 py-1 rounded">Lunas DP</button>
+            <button onclick="updateBookingStatus('${b.id}', 'CANCELLED')" class="bg-red-600 text-white text-xs px-2 py-1 rounded">Batal</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function updateSuit(id) {
+      const { error } = await supabaseClient.from("suits").update({
+        rental_price: Number(document.getElementById(`price-${id}`).value),
+        dp_amount: Number(document.getElementById(`dp-${id}`).value),
+        stock_s: Number(document.getElementById(`s-${id}`).value),
+        stock_m: Number(document.getElementById(`m-${id}`).value),
+        stock_l: Number(document.getElementById(`l-${id}`).value),
+        stock_xl: Number(document.getElementById(`xl-${id}`).value)
+      }).eq("id", id);
+
+      if (error) {
+        alert("Gagal update: " + error.message);
+        return;
+      }
+      alert("Stok & harga berhasil diperbarui!");
+    }
+
+    async function deleteSuit(id) {
+      if (!confirm("Yakin hapus jenis jas ini dari katalog?")) return;
+      const { error } = await supabaseClient.from("suits").delete().eq("id", id);
+      if (error) {
+        alert("Gagal menghapus: " + error.message);
+        return;
+      }
+      loadAdminData();
+    }
+
+    async function updateBookingStatus(id, status) {
+      const { error } = await supabaseClient.from("bookings").update({ status }).eq("id", id);
+      if (error) {
+        alert("Gagal mengubah status: " + error.message);
+        return;
+      }
+      loadAdminData();
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
