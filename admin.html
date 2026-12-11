@@ -192,7 +192,14 @@
       <!-- Tambah Jenis Jas Baru -->
       <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
         <h2 class="text-lg font-bold mb-4">Tambah Jenis Jas Baru</h2>
-        <form id="addSuitForm" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+        <form id="addSuitForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+          <div>
+            <label class="block font-medium mb-1">Tipe Katalog</label>
+            <select id="newCatalogType" class="w-full border rounded-lg px-3 py-2 bg-white">
+              <option value="RENTAL">Katalog Sewa</option>
+              <option value="PURCHASE">Katalog Pembelian</option>
+            </select>
+          </div>
           <div>
             <label class="block font-medium mb-1">Nama Jas</label>
             <input type="text" id="newName" placeholder="Contoh: Royal Cream Suit" class="w-full border rounded-lg px-3 py-2" required />
@@ -206,19 +213,19 @@
             <input type="url" id="newImage" placeholder="https://..." class="w-full border rounded-lg px-3 py-2" required />
           </div>
           <div>
-            <label class="block font-medium mb-1">Harga Sewa / 2 Hari (Rp)</label>
+            <label class="block font-medium mb-1">Harga Sewa / 2 Hari atau Harga Beli (Rp)</label>
             <input type="number" id="newPrice" value="250000" min="0" class="w-full border rounded-lg px-3 py-2" required />
           </div>
           <div>
             <label class="block font-medium mb-1">Nominal DP / 2 Hari (Rp)</label>
             <input type="number" id="newDp" value="100000" min="1" class="w-full border rounded-lg px-3 py-2" required />
           </div>
-          <div>
+          <div class="sm:col-span-2">
             <label class="block font-medium mb-1">Deskripsi Singkat</label>
             <input type="text" id="newDesc" placeholder="Keterangan bahan/kelengkapan" class="w-full border rounded-lg px-3 py-2" required />
           </div>
 
-          <div class="sm:col-span-2 lg:col-span-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-1">
+          <div class="sm:col-span-2 lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-1">
             <div>
               <label class="block text-xs font-semibold mb-1">Stok S</label>
               <input type="number" id="newStockS" value="1" min="0" class="w-full border rounded-lg px-3 py-2" required />
@@ -245,7 +252,7 @@
             </div>
           </div>
 
-          <div class="sm:col-span-2 lg:col-span-3">
+          <div class="sm:col-span-2 lg:col-span-4">
             <button type="submit" class="bg-slate-950 text-amber-400 font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-800">
               + Simpan Jenis Jas
             </button>
@@ -676,11 +683,17 @@
       e.preventDefault();
       const name = document.getElementById("newName").value.trim();
       const slugId = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Math.floor(10 + Math.random() * 90);
+      const rawCat = document.getElementById("newCategory").value.trim();
+      const catalogType = document.getElementById("newCatalogType").value;
+      const finalCategory =
+        catalogType === "PURCHASE" && !rawCat.toLowerCase().startsWith("[beli]")
+          ? `[BELI] ${rawCat}`
+          : rawCat;
 
       const { error } = await supabaseClient.from("suits").insert([{
         id: slugId,
         name,
-        category: document.getElementById("newCategory").value.trim(),
+        category: finalCategory,
         image: document.getElementById("newImage").value.trim(),
         rental_price: Number(document.getElementById("newPrice").value),
         dp_amount: Number(document.getElementById("newDp").value),
@@ -714,19 +727,20 @@
       suitsList.innerHTML = "";
 
       (suits || []).forEach((s) => {
+        const isBuyItem = String(s.category || "").trim().toLowerCase().startsWith("[beli]");
         const div = document.createElement("div");
         div.className = "border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3";
         div.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="font-bold text-base">${s.name} <span class="text-xs font-normal text-slate-500">(${s.category})</span></h3>
-              <p class="text-xs text-slate-500">ID: ${s.id} &bull; Tarif per 2 hari</p>
+              <p class="text-xs text-slate-500">ID: ${s.id} &bull; ${isBuyItem ? "Katalog Pembelian" : "Katalog Sewa (Tarif per 2 hari)"}</p>
             </div>
             <button type="button" onclick="deleteSuit('${s.id}')" class="text-xs text-red-600 hover:underline">Hapus Barang</button>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-xs">
             <div>
-              <label class="block text-slate-600 mb-1">Harga Sewa / 2 Hari</label>
+              <label class="block text-slate-600 mb-1">${isBuyItem ? "Harga Beli" : "Harga Sewa / 2 Hari"}</label>
               <input type="number" id="price-${s.id}" value="${s.rental_price}" class="w-full bg-white border rounded px-2 py-1.5" />
             </div>
             <div>
