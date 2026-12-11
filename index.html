@@ -7,13 +7,10 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900">
-  <!-- Header -->
   <header class="bg-slate-950 text-white border-b border-amber-500/30 sticky top-0 z-20">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
       <div>
@@ -29,7 +26,6 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white py-14 px-4">
     <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
       <div class="space-y-4">
@@ -40,7 +36,7 @@
           Tampil Elegan di Hari Spesial Tanpa Takut Bentrok Jadwal
         </h2>
         <p class="text-slate-300 text-base leading-relaxed">
-          Pilih jas dan ukuran sesuai kebutuhan Anda di HPJAS. Sistem akan mengecek ketersediaan tanggal secara otomatis dan mengunci jadwal begitu booking tercatat.
+          Pilih jas dan ukuran sesuai kebutuhan Anda di HPJAS. Sistem mengecek ketersediaan tanggal secara otomatis dan mengunci jadwal begitu booking tercatat.
         </p>
         <div class="pt-2 flex flex-wrap gap-3">
           <a href="#booking" class="bg-amber-400 text-slate-950 font-semibold px-6 py-3 rounded-lg hover:bg-amber-300 transition">
@@ -55,14 +51,13 @@
         <h3 class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Keunggulan Sistem Booking</h3>
         <ul class="space-y-2.5 text-sm text-slate-200">
           <li>• Pengecekan bentrok tanggal per model &amp; ukuran (S, M, L, XL).</li>
-          <li>• Termasuk jeda hari perawatan/laundry jika diatur pada tanggal selesai.</li>
-          <li>• Kode booking langsung terbit setelah jadwal berhasil dikunci.</li>
+          <li>• Stok selalu sinkron dengan ketersediaan toko.</li>
+          <li>• Kode booking langsung terbit setelah jadwal dikunci.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Katalog Jas -->
   <section id="katalog" class="max-w-6xl mx-auto px-4 py-14">
     <div class="mb-8">
       <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Koleksi Pilihan</span>
@@ -71,19 +66,16 @@
     </div>
 
     <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Diisi otomatis oleh JavaScript -->
+      <p class="text-sm text-slate-500">Memuat katalog jas...</p>
     </div>
   </section>
 
-  <!-- Form Booking & Kunci Jadwal -->
   <section id="booking" class="bg-white border-t border-slate-200 py-14 px-4">
     <div class="max-w-3xl mx-auto">
       <div class="mb-8 text-center">
         <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Reservasi Online</span>
         <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Form Booking &amp; Kunci Jadwal</h2>
-        <p class="text-slate-600 text-sm mt-1">
-          Pilih jas, ukuran, serta rentang tanggal untuk mengecek ketersediaan stok secara otomatis.
-        </p>
+        <p class="text-slate-600 text-sm mt-1">Pilih jas, ukuran, serta rentang tanggal untuk mengecek ketersediaan stok.</p>
       </div>
 
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
@@ -91,11 +83,8 @@
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label for="suitSelect" class="block text-sm font-medium text-slate-700 mb-1">Pilih Jas</label>
-              <select id="suitSelect" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" required>
-                <!-- Diisi otomatis oleh JavaScript -->
-              </select>
+              <select id="suitSelect" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" required></select>
             </div>
-
             <div>
               <label for="sizeSelect" class="block text-sm font-medium text-slate-700 mb-1">Ukuran</label>
               <select id="sizeSelect" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" required>
@@ -112,7 +101,6 @@
               <label for="startDate" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Mulai Sewa</label>
               <input type="date" id="startDate" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" required />
             </div>
-
             <div>
               <label for="endDate" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Selesai (Termasuk Laundry)</label>
               <input type="date" id="endDate" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" required />
@@ -130,7 +118,6 @@
               <label for="customerName" class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label>
               <input type="text" id="customerName" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" placeholder="Contoh: Budi Santoso" required />
             </div>
-
             <div>
               <label for="customerPhone" class="block text-sm font-medium text-slate-700 mb-1">No. WhatsApp / HP</label>
               <input type="tel" id="customerPhone" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" placeholder="Contoh: 081234567890" required />
@@ -151,55 +138,16 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="bg-slate-950 text-slate-400 text-xs py-6 px-4 text-center">
     <p>&copy; <span id="yearNow"></span> HPJAS. Semua hak dilindungi.</p>
   </footer>
 
   <script>
-    // =========================================================================
-    // 1. KREDENSIAL SUPABASE
-    // =========================================================================
     const SUPABASE_URL = "https://tufripquzmaxudirrtjw.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_RqhWRcwcn6WJgwoir8OJwA_sdpM1w-F";
-
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // =========================================================================
-    // 2. DAFTAR KOLEKSI JAS & STOK PER UKURAN
-    // =========================================================================
-    const suitsCatalog = [
-      {
-        id: "jas-navy-01",
-        name: "Classic Navy Suit",
-        category: "Wedding & Formal",
-        rentalPrice: 250000,
-        dpAmount: 100000,
-        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80",
-        description: "Potongan slim-fit warna biru navy elegan, sudah termasuk kemeja putih & dasi.",
-        stockPerSize: { S: 2, M: 3, L: 3, XL: 2 }
-      },
-      {
-        id: "jas-black-02",
-        name: "Midnight Black Tuxedo",
-        category: "Gala & Evening",
-        rentalPrice: 300000,
-        dpAmount: 125000,
-        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
-        description: "Jas hitam klasik dengan aksen satin lapel untuk acara malam, gala, dan resepsi.",
-        stockPerSize: { S: 1, M: 2, L: 2, XL: 1 }
-      },
-      {
-        id: "jas-grey-03",
-        name: "Charcoal Business Suit",
-        category: "Wisuda & Kantor",
-        rentalPrice: 200000,
-        dpAmount: 80000,
-        image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80",
-        description: "Warna abu-abu arang modern yang nyaman dipakai seharian untuk wisuda atau presentasi.",
-        stockPerSize: { S: 2, M: 3, L: 2, XL: 2 }
-      }
-    ];
+    let suitsCatalog = [];
 
     document.getElementById("yearNow").textContent = new Date().getFullYear();
 
@@ -217,47 +165,84 @@
       return "Rp" + Number(num || 0).toLocaleString("id-ID");
     }
 
-    suitsCatalog.forEach((suit) => {
-      const opt = document.createElement("option");
-      opt.value = suit.id;
-      opt.textContent = `${suit.name} (DP ${formatRupiah(suit.dpAmount)})`;
-      suitSelect.appendChild(opt);
+    async function loadCatalog() {
+      const { data, error } = await supabaseClient
+        .from("suits")
+        .select("*")
+        .eq("is_active", true)
+        .order("created_at", { ascending: true });
 
-      const card = document.createElement("article");
-      card.className = "bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col";
-      card.innerHTML = `
-        <img src="${suit.image}" alt="${suit.name}" class="h-52 w-full object-cover bg-slate-200" />
-        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-          <div class="space-y-2">
-            <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">${suit.category}</span>
-            <h3 class="text-lg font-bold text-slate-900">${suit.name}</h3>
-            <p class="text-sm text-slate-600">${suit.description}</p>
-          </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs text-slate-500">Sewa / DP</p>
-              <p class="text-sm font-bold text-slate-900">${formatRupiah(suit.rentalPrice)} <span class="text-xs font-normal text-slate-500">(DP ${formatRupiah(suit.dpAmount)})</span></p>
+      if (error) {
+        catalogGrid.innerHTML = `<p class="text-sm text-red-600">Gagal memuat katalog: ${error.message}</p>`;
+        return;
+      }
+
+      suitsCatalog = (data || []).map((row) => ({
+        id: row.id,
+        name: row.name,
+        category: row.category,
+        rentalPrice: row.rental_price,
+        dpAmount: row.dp_amount,
+        image: row.image,
+        description: row.description,
+        stockPerSize: {
+          S: row.stock_s,
+          M: row.stock_m,
+          L: row.stock_l,
+          XL: row.stock_xl
+        }
+      }));
+
+      catalogGrid.innerHTML = "";
+      suitSelect.innerHTML = "";
+
+      if (suitsCatalog.length === 0) {
+        catalogGrid.innerHTML = `<p class="text-sm text-slate-500">Belum ada koleksi jas tersedia.</p>`;
+        return;
+      }
+
+      suitsCatalog.forEach((suit) => {
+        const opt = document.createElement("option");
+        opt.value = suit.id;
+        opt.textContent = `${suit.name} (DP ${formatRupiah(suit.dpAmount)})`;
+        suitSelect.appendChild(opt);
+
+        const card = document.createElement("article");
+        card.className = "bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col";
+        card.innerHTML = `
+          <img src="${suit.image}" alt="${suit.name}" class="h-52 w-full object-cover bg-slate-200" />
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">${suit.category}</span>
+              <h3 class="text-lg font-bold text-slate-900">${suit.name}</h3>
+              <p class="text-sm text-slate-600">${suit.description}</p>
             </div>
-            <button
-              type="button"
-              data-suit-id="${suit.id}"
-              class="select-suit-btn bg-slate-900 text-amber-400 text-xs font-semibold px-3.5 py-2 rounded-lg hover:bg-slate-800 transition"
-            >
-              Pilih Jas Ini
-            </button>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs text-slate-500">Sewa / DP</p>
+                <p class="text-sm font-bold text-slate-900">${formatRupiah(suit.rentalPrice)} <span class="text-xs font-normal text-slate-500">(DP ${formatRupiah(suit.dpAmount)})</span></p>
+              </div>
+              <button
+                type="button"
+                data-suit-id="${suit.id}"
+                class="select-suit-btn bg-slate-900 text-amber-400 text-xs font-semibold px-3.5 py-2 rounded-lg hover:bg-slate-800 transition"
+              >
+                Pilih Jas Ini
+              </button>
+            </div>
           </div>
-        </div>
-      `;
-      catalogGrid.appendChild(card);
-    });
-
-    document.querySelectorAll(".select-suit-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        suitSelect.value = btn.getAttribute("data-suit-id");
-        document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-        checkAvailability();
+        `;
+        catalogGrid.appendChild(card);
       });
-    });
+
+      document.querySelectorAll(".select-suit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          suitSelect.value = btn.getAttribute("data-suit-id");
+          document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+          checkAvailability();
+        });
+      });
+    }
 
     const todayStr = new Date().toISOString().split("T")[0];
     startDateInput.min = todayStr;
@@ -298,8 +283,7 @@
       });
 
       if (error) {
-        console.error("Supabase RPC error:", error);
-        statusText.textContent = `Gagal mengecek jadwal (${error.message}). Pastikan SQL tabel & fungsi RPC sudah dijalankan di Supabase.`;
+        statusText.textContent = `Gagal mengecek jadwal (${error.message}).`;
         statusText.className = "text-sm font-medium text-red-600";
         submitBtn.disabled = true;
         return { available: false, remaining: 0 };
@@ -360,7 +344,6 @@
       const { error } = await supabaseClient.from("bookings").insert([payload]);
 
       if (error) {
-        console.error("Supabase insert error:", error);
         bookingResult.innerHTML = `
           <div class="p-4 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
             Gagal menyimpan booking: ${error.message}
@@ -386,6 +369,8 @@
       sizeSelect.value = payload.size;
       await checkAvailability();
     });
+
+    loadCatalog();
   </script>
 </body>
 </html>
