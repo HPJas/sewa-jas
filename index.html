@@ -264,6 +264,49 @@
     </div>
   </section>
 
+  <!-- Pop-up Syarat & Ketentuan Sewa -->
+  <div id="rentalTermsModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Konfirmasi Penyewaan</span>
+        <h3 class="text-xl font-bold text-slate-900 mt-0.5">Syarat &amp; Ketentuan Sewa HPJAS</h3>
+      </div>
+
+      <div class="max-h-64 overflow-y-auto space-y-2.5 text-xs sm:text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-4 leading-relaxed">
+        <p>1. <strong>Minimal Sewa &amp; Perhitungan Tarif:</strong> Minimal penyewaan adalah <strong>2 hari</strong>. Tarif sewa dan DP dihitung per blok kelipatan 2 hari sesuai periode yang dipilih.</p>
+        <p>2. <strong>Pembayaran DP &amp; Pelunasan:</strong> Slot jadwal baru terkunci resmi setelah pembayaran DP/tagihan dilakukan dan bukti transfer dikirimkan ke admin HPJAS.</p>
+        <p>3. <strong>Pengambilan &amp; Pengembalian:</strong> Jas wajib dikembalikan tepat waktu sesuai tanggal selesai sewa. Keterlambatan pengembalian dapat dikenakan biaya sewa tambahan.</p>
+        <p>4. <strong>Perawatan &amp; Tanggung Jawab Barang:</strong> Penyewa menjaga kondisi jas agar tidak rusak, terkena noda membandel, atau hilang. Kerusakan/kehilangan menjadi tanggung jawab penyewa sesuai ketentuan toko.</p>
+        <p>5. <strong>Pembatalan &amp; Perubahan Jadwal:</strong> Perubahan tanggal atau pembatalan mengikuti kebijakan yang berlaku di HPJAS setelah konfirmasi ke admin.</p>
+      </div>
+
+      <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 cursor-pointer select-none">
+        <input type="checkbox" id="agreeRentalTermsCheckbox" class="mt-1 rounded border-slate-300 text-slate-950 focus:ring-amber-400" />
+        <span>Saya telah membaca dan <strong>menyetujui seluruh Syarat &amp; Ketentuan Sewa</strong> di HPJAS.</span>
+      </label>
+
+      <p id="termsErrorMsg" class="text-xs text-red-600 hidden">Silakan centang persetujuan Syarat &amp; Ketentuan terlebih dahulu.</p>
+
+      <div class="flex flex-wrap justify-end gap-2.5 pt-2 border-t border-slate-100">
+        <button
+          type="button"
+          onclick="closeRentalTermsModal()"
+          class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 transition"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="confirmAgreeRentalBtn"
+          onclick="confirmRentalTermsAndSubmit()"
+          class="px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-950 hover:bg-slate-800 text-amber-400 transition"
+        >
+          Setuju &amp; Proses Pesanan
+        </button>
+      </div>
+    </div>
+  </div>
+
   <footer class="bg-slate-950 text-slate-400 text-xs py-6 px-4 text-center">
     <p>&copy; <span id="yearNow"></span> HPJAS. Semua hak dilindungi.</p>
   </footer>
@@ -312,6 +355,9 @@
     const submitBtn = document.getElementById("submitBookingBtn");
     const bookingForm = document.getElementById("bookingForm");
     const bookingResult = document.getElementById("bookingResult");
+    const rentalTermsModal = document.getElementById("rentalTermsModal");
+    const agreeRentalTermsCheckbox = document.getElementById("agreeRentalTermsCheckbox");
+    const termsErrorMsg = document.getElementById("termsErrorMsg");
 
     function formatRupiah(num) {
       return "Rp" + Number(num || 0).toLocaleString("id-ID");
@@ -638,7 +684,6 @@
       const totalStock = Number(suit.stockPerSize[size] || 0);
       if (totalStock <= 0) return 0;
 
-      // Hitung pembelian/booking aktif untuk suit & ukuran ini
       const { data: rows } = await supabaseClient
         .from("bookings")
         .select("id, status, booking_code")
@@ -857,8 +902,28 @@
       el.addEventListener("change", checkAvailability);
     });
 
-    bookingForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    function openRentalTermsModal() {
+      agreeRentalTermsCheckbox.checked = false;
+      termsErrorMsg.classList.add("hidden");
+      rentalTermsModal.classList.remove("hidden");
+    }
+
+    window.closeRentalTermsModal = function () {
+      rentalTermsModal.classList.add("hidden");
+      termsErrorMsg.classList.add("hidden");
+    };
+
+    window.confirmRentalTermsAndSubmit = async function () {
+      if (!agreeRentalTermsCheckbox.checked) {
+        termsErrorMsg.classList.remove("hidden");
+        return;
+      }
+      termsErrorMsg.classList.add("hidden");
+      rentalTermsModal.classList.add("hidden");
+      await executeBookingSubmission();
+    };
+
+    async function executeBookingSubmission() {
       bookingResult.innerHTML = "";
 
       if (selectedItems.length === 0) {
@@ -1039,6 +1104,28 @@
       purchaseQtyInput.value = "1";
       submitBtn.disabled = false;
       await checkAvailability();
+    }
+
+    bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      bookingResult.innerHTML = "";
+
+      if (selectedItems.length === 0) {
+        bookingResult.innerHTML = `
+          <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+            Silakan tambahkan minimal 1 item ke daftar terlebih dahulu.
+          </div>
+        `;
+        return;
+      }
+
+      const hasRentalItem = selectedItems.some((item) => item.mode === "RENTAL");
+      if (hasRentalItem) {
+        openRentalTermsModal();
+        return;
+      }
+
+      await executeBookingSubmission();
     });
 
     loadCatalog();
