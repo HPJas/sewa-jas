@@ -58,11 +58,11 @@
             <h2 class="text-lg font-bold text-slate-900">Invoice Admin ke Pelanggan</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <label for="invoiceModeSelect" class="font-medium text-slate-600">Status Tagihan:</label>
+            <label for="invoiceModeSelect" class="font-medium text-slate-600">Status Chat Invoice:</label>
             <select id="invoiceModeSelect" onchange="refreshActiveInvoice()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 font-semibold">
-              <option value="TAGIH_DP">Tagihan DP (Menunggu DP)</option>
-              <option value="DP_LUNAS">DP Diterima (Sisa Pelunasan)</option>
-              <option value="LUNAS_SEWA">Lunas Sewa (100%)</option>
+              <option value="BELUM_PAYMENT">Belum Payment</option>
+              <option value="LUNAS_DP">Lunas DP</option>
+              <option value="LUNAS">Lunas</option>
             </select>
           </div>
         </div>
@@ -91,7 +91,7 @@
               </label>
               <textarea
                 id="invoiceCustomText"
-                rows="6"
+                rows="8"
                 class="w-full border border-slate-300 rounded-lg p-3 text-xs font-mono bg-slate-50"
               ></textarea>
             </div>
@@ -288,27 +288,11 @@
     function buildAdminInvoiceMessage(groupItems, mode, paymentNote) {
       const first = groupItems[0];
       const orderCode = getOrderGroupKey(first);
-      const modeLabel =
-        mode === "LUNAS_SEWA"
-          ? "LUNAS SEWA (100%)"
-          : mode === "DP_LUNAS"
-            ? "DP DITERIMA (MENUNGGU PELUNASAN)"
-            : "MENUNGGU PEMBAYARAN DP";
 
       let totalRental = 0;
       let totalDp = 0;
 
-      const lines = [
-        "*INVOICE RESMI HPJAS*",
-        "--------------------------------",
-        `No. Invoice / Kode: *${orderCode}*`,
-        `Nama Pelanggan: ${first.customer_name}`,
-        `No. WhatsApp: ${first.customer_phone}`,
-        `Status Tagihan: *${modeLabel}*`,
-        "",
-        "*Rincian Sewa Jas:*"
-      ];
-
+      const itemLines = [];
       groupItems.forEach((b, idx) => {
         const days = calculateRentalDays(b.start_date, b.end_date);
         const itemRental = estimateItemRental(b);
@@ -316,7 +300,7 @@
         totalRental += itemRental;
         totalDp += itemDp;
 
-        lines.push(
+        itemLines.push(
           `${idx + 1}. *${b.suit_name}* (Ukuran ${b.size}) — [${b.booking_code}]`,
           `   Periode: ${b.start_date} s/d ${b.end_date} (${days} hari)`,
           `   Tarif Sewa: ${formatRupiah(itemRental)} | DP: ${formatRupiah(itemDp)}`
@@ -324,17 +308,63 @@
       });
 
       const remainingBalance = Math.max(0, totalRental - totalDp);
+      const lines = [];
 
-      lines.push(
-        "--------------------------------",
-        `Total Harga Sewa: *${formatRupiah(totalRental)}*`,
-        `Total DP: *${formatRupiah(totalDp)}*`
-      );
-
-      if (mode === "LUNAS_SEWA") {
-        lines.push("Sisa Tagihan: *Rp0 (LUNAS)*");
+      if (mode === "LUNAS") {
+        lines.push(
+          "*INVOICE LUNAS — HPJAS*",
+          "--------------------------------",
+          `No. Invoice / Kode: *${orderCode}*`,
+          `Nama Pelanggan: ${first.customer_name}`,
+          `No. WhatsApp: ${first.customer_phone}`,
+          "Status Pembayaran: *LUNAS (100%)*",
+          "",
+          "*Rincian Item Sewa:*",
+          ...itemLines,
+          "--------------------------------",
+          `Total Harga Sewa: *${formatRupiah(totalRental)}*`,
+          `Total Terbayar: *${formatRupiah(totalRental)}*`,
+          "Sisa Tagihan: *Rp0 (LUNAS)*",
+          "",
+          "Pembayaran sewa telah lunas. Jas akan kami siapkan sesuai jadwal sewa Anda."
+        );
+      } else if (mode === "LUNAS_DP") {
+        lines.push(
+          "*KWITANSI DP & RINCIAN PELUNASAN — HPJAS*",
+          "--------------------------------",
+          `No. Invoice / Kode: *${orderCode}*`,
+          `Nama Pelanggan: ${first.customer_name}`,
+          `No. WhatsApp: ${first.customer_phone}`,
+          "Status Pembayaran: *LUNAS DP*",
+          "",
+          "*Rincian Item Sewa:*",
+          ...itemLines,
+          "--------------------------------",
+          `Total Harga Sewa: *${formatRupiah(totalRental)}*`,
+          `DP Sudah Diterima: *${formatRupiah(totalDp)}*`,
+          `Sisa Pelunasan: *${formatRupiah(remainingBalance)}*`,
+          "",
+          "DP telah kami terima dan slot jadwal sudah diamankan. Sisa pelunasan dapat dilakukan sesuai ketentuan toko."
+        );
       } else {
-        lines.push(`Sisa Pelunasan: *${formatRupiah(remainingBalance)}*`);
+        // BELUM_PAYMENT
+        lines.push(
+          "*TAGIHAN BOOKING (BELUM PAYMENT) — HPJAS*",
+          "--------------------------------",
+          `No. Invoice / Kode: *${orderCode}*`,
+          `Nama Pelanggan: ${first.customer_name}`,
+          `No. WhatsApp: ${first.customer_phone}`,
+          "Status Pembayaran: *BELUM PAYMENT*",
+          "",
+          "*Rincian Item Sewa:*",
+          ...itemLines,
+          "--------------------------------",
+          `Total Harga Sewa: *${formatRupiah(totalRental)}*`,
+          `Tagihan DP Saat Ini: *${formatRupiah(totalDp)}*`,
+          `Estimasi Sisa Setelah DP: *${formatRupiah(remainingBalance)}*`,
+          "",
+          "Silakan lakukan pembayaran DP sesuai nominal di atas lalu kirimkan bukti transfer ke admin agar pesanan segera diproses."
+        );
       }
 
       if (paymentNote && paymentNote.trim()) {
@@ -345,7 +375,7 @@
         lines.push(`Admin HPJAS: +${normalizeWhatsAppPhone(ADMIN_WHATSAPP_NUMBER)}`);
       }
 
-      lines.push("", "Terima kasih telah menyewa di *HPJAS*.");
+      lines.push("", "Terima kasih — *HPJAS*");
       return lines.join("\n");
     }
 
@@ -355,7 +385,11 @@
       if (!target) return;
 
       const modeSelect = document.getElementById("invoiceModeSelect");
-      modeSelect.value = target.status === "PAID" ? "DP_LUNAS" : "TAGIH_DP";
+      if (target.status === "PAID") {
+        modeSelect.value = "LUNAS_DP";
+      } else {
+        modeSelect.value = "BELUM_PAYMENT";
+      }
 
       document.getElementById("invoiceEmptyState").classList.add("hidden");
       document.getElementById("invoiceEditorBox").classList.remove("hidden");
