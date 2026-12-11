@@ -158,7 +158,7 @@
 
   <script>
     // =========================================================================
-    // 1. GANTI KREDENSIAL SUPABASE ANDA DI SINI (Project Settings > API)
+    // 1. KREDENSIAL SUPABASE
     // =========================================================================
     const SUPABASE_URL = "https://tufripquzmaxudirrtjw.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_RqhWRcwcn6WJgwoir8OJwA_sdpM1w-F";
@@ -217,7 +217,6 @@
       return "Rp" + Number(num || 0).toLocaleString("id-ID");
     }
 
-    // Render katalog jas & opsi dropdown
     suitsCatalog.forEach((suit) => {
       const opt = document.createElement("option");
       opt.value = suit.id;
@@ -252,7 +251,6 @@
       catalogGrid.appendChild(card);
     });
 
-    // Klik "Pilih Jas Ini" akan mengarahkan ke form booking dan memilih jas tersebut
     document.querySelectorAll(".select-suit-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         suitSelect.value = btn.getAttribute("data-suit-id");
@@ -261,7 +259,6 @@
       });
     });
 
-    // Batasi minimal tanggal hari ini
     const todayStr = new Date().toISOString().split("T")[0];
     startDateInput.min = todayStr;
     endDateInput.min = todayStr;
@@ -270,7 +267,6 @@
       return suitsCatalog.find((s) => s.id === suitSelect.value);
     }
 
-    // Cek ketersediaan & bentrok tanggal di Supabase
     async function checkAvailability() {
       const suit = getSelectedSuit();
       const size = sizeSelect.value;
@@ -291,36 +287,27 @@
         return { available: false, remaining: 0 };
       }
 
-      if (SUPABASE_URL.includes("GANTI_DENGAN") || SUPABASE_ANON_KEY.includes("GANTI_DENGAN")) {
-        statusText.textContent = "Perhatian: Isi SUPABASE_URL dan SUPABASE_ANON_KEY terlebih dahulu pada kode.";
-        statusText.className = "text-sm font-medium text-amber-700";
-        submitBtn.disabled = true;
-        return { available: false, remaining: 0 };
-      }
-
       statusText.textContent = "Mengecek ketersediaan jadwal...";
       statusText.className = "text-sm font-medium text-slate-600";
 
-      const { data, error } = await supabaseClient
-        .from("bookings")
-        .select("id")
-        .eq("suit_id", suit.id)
-        .eq("size", size)
-        .in("status", ["PAID", "PENDING_PAYMENT"])
-        .lte("start_date", endDate)
-        .gte("end_date", startDate);
+      const { data: bookedCount, error } = await supabaseClient.rpc("get_booked_count", {
+        p_suit_id: suit.id,
+        p_size: size,
+        p_start_date: startDate,
+        p_end_date: endDate
+      });
 
       if (error) {
-        console.error(error);
-        statusText.textContent = "Gagal mengecek jadwal. Periksa koneksi atau konfigurasi Supabase.";
+        console.error("Supabase RPC error:", error);
+        statusText.textContent = `Gagal mengecek jadwal (${error.message}). Pastikan SQL tabel & fungsi RPC sudah dijalankan di Supabase.`;
         statusText.className = "text-sm font-medium text-red-600";
         submitBtn.disabled = true;
         return { available: false, remaining: 0 };
       }
 
       const totalStock = suit.stockPerSize[size] || 0;
-      const bookedCount = data ? data.length : 0;
-      const remaining = totalStock - bookedCount;
+      const count = Number(bookedCount || 0);
+      const remaining = totalStock - count;
 
       if (remaining <= 0) {
         statusText.textContent = `Penuh / Terkunci untuk ukuran ${size} pada rentang tanggal tersebut.`;
@@ -339,7 +326,6 @@
       el.addEventListener("change", checkAvailability);
     });
 
-    // Simpan booking & kunci jadwal ke Supabase
     bookingForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       submitBtn.disabled = true;
@@ -374,7 +360,7 @@
       const { error } = await supabaseClient.from("bookings").insert([payload]);
 
       if (error) {
-        console.error(error);
+        console.error("Supabase insert error:", error);
         bookingResult.innerHTML = `
           <div class="p-4 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
             Gagal menyimpan booking: ${error.message}
