@@ -55,19 +55,19 @@
         <!-- Daftar Booking Masuk -->
         <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm overflow-x-auto">
           <h2 class="text-lg font-bold mb-4">Daftar Booking Masuk</h2>
-          <table class="w-full text-left border-collapse text-sm">
+          <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="border-b bg-slate-50 text-xs uppercase text-slate-600">
-                <th class="p-3">Kode</th>
-                <th class="p-3">Jas &amp; Ukuran</th>
-                <th class="p-3">Tanggal Sewa</th>
-                <th class="p-3">Penyewa &amp; WA</th>
-                <th class="p-3">DP</th>
-                <th class="p-3">Status</th>
-                <th class="p-3">Aksi</th>
+              <tr class="border-b bg-slate-50 text-[11px] uppercase text-slate-600">
+                <th class="p-2.5">Kode</th>
+                <th class="p-2.5">Jas &amp; Ukuran</th>
+                <th class="p-2.5">Tanggal Sewa</th>
+                <th class="p-2.5">Penyewa &amp; WA</th>
+                <th class="p-2.5">DP</th>
+                <th class="p-2.5">Status</th>
+                <th class="p-2.5">Aksi</th>
               </tr>
             </thead>
-            <tbody id="bookingsTableBody" class="divide-y"></tbody>
+            <tbody id="bookingsTableBody" class="divide-y text-xs"></tbody>
           </table>
         </div>
 
@@ -139,7 +139,7 @@
               <button
                 type="button"
                 onclick="closeInvoicePanel()"
-                class="inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3 py-2.5 rounded-lg transition"
+                class="inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3.5 py-2.5 rounded-lg transition"
               >
                 Tutup
               </button>
@@ -252,6 +252,15 @@
       return "Rp" + Number(num || 0).toLocaleString("id-ID");
     }
 
+    function formatDateShort(dateStr) {
+      if (!dateStr) return "-";
+      const parts = String(dateStr).split("-");
+      if (parts.length !== 3) return String(dateStr);
+      const [yyyy, mm, dd] = parts;
+      const yy = yyyy.slice(-2);
+      return `${dd.padStart(2, "0")}/${mm.padStart(2, "0")}/${yy}`;
+    }
+
     function normalizeWhatsAppPhone(phone) {
       let digits = String(phone || "").replace(/\D+/g, "");
       if (!digits) return "";
@@ -305,7 +314,7 @@
 
         itemLines.push(
           `${idx + 1}. *${b.suit_name}* (Ukuran ${b.size}) — [${b.booking_code}]`,
-          `   Periode: ${b.start_date} s/d ${b.end_date} (${days} hari)`,
+          `   Periode: ${formatDateShort(b.start_date)} s/d ${formatDateShort(b.end_date)} (${days} hari)`,
           `   Tarif Sewa: ${formatRupiah(itemRental)} | DP: ${formatRupiah(itemDp)}`
         );
       });
@@ -600,26 +609,26 @@
       bookingsCache.forEach((b) => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td class="p-3 font-semibold">${b.booking_code}</td>
-          <td class="p-3">${b.suit_name} (${b.size})</td>
-          <td class="p-3">${b.start_date} s/d ${b.end_date}</td>
-          <td class="p-3">${b.customer_name}<br/><span class="text-xs text-slate-500">${b.customer_phone}</span></td>
-          <td class="p-3 font-medium">${formatRupiah(b.dp_amount)}</td>
-          <td class="p-3">
-            <span class="px-2 py-0.5 rounded text-xs font-semibold ${
+          <td class="p-2.5 font-semibold whitespace-nowrap">${b.booking_code}</td>
+          <td class="p-2.5">${b.suit_name} <span class="text-[11px] text-slate-500">(${b.size})</span></td>
+          <td class="p-2.5 whitespace-nowrap">${formatDateShort(b.start_date)} s/d ${formatDateShort(b.end_date)}</td>
+          <td class="p-2.5">${b.customer_name}<br/><span class="text-[11px] text-slate-500">${b.customer_phone}</span></td>
+          <td class="p-2.5 font-medium whitespace-nowrap">${formatRupiah(b.dp_amount)}</td>
+          <td class="p-2.5 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${
               b.status === "PAID" ? "bg-emerald-100 text-emerald-800" :
               b.status === "CANCELLED" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800"
             }">${b.status}</span>
           </td>
-          <td class="p-3 space-y-1">
+          <td class="p-2.5">
             <div class="flex flex-wrap gap-1">
-              <button type="button" onclick="openInvoiceForBooking('${b.id}')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-semibold px-2.5 py-1 rounded">
+              <button type="button" onclick="openInvoiceForBooking('${b.id}')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 text-[11px] font-semibold px-2 py-1 rounded">
                 Invoice
               </button>
-              <button type="button" onclick="updateBookingStatus('${b.id}', 'PAID')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-2 py-1 rounded">
+              <button type="button" onclick="updateBookingStatus('${b.id}', 'PAID')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] px-2 py-1 rounded">
                 Lunas DP
               </button>
-              <button type="button" onclick="updateBookingStatus('${b.id}', 'CANCELLED')" class="bg-red-600 hover:bg-red-500 text-white text-xs px-2 py-1 rounded">
+              <button type="button" onclick="updateBookingStatus('${b.id}', 'CANCELLED')" class="bg-red-600 hover:bg-red-500 text-white text-[11px] px-2 py-1 rounded">
                 Batal
               </button>
             </div>
