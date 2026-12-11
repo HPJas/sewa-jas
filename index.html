@@ -30,13 +30,13 @@
     <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
       <div class="space-y-4">
         <p class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
-          Cek Jadwal &amp; Kunci Slot Real-Time
+          Minimal Sewa 2 Hari &bull; Harga per 2 Hari
         </p>
         <h2 class="text-3xl md:text-5xl font-bold leading-tight">
           Tampil Elegan di Hari Spesial Tanpa Takut Bentrok Jadwal
         </h2>
         <p class="text-slate-300 text-base leading-relaxed">
-          Pilih satu atau beberapa jas dan ukuran sesuai kebutuhan Anda di HPJAS. Sistem mengecek ketersediaan tanggal secara otomatis dan menghitung total sewa serta DP secara real-time.
+          Pilih satu atau beberapa jas dan ukuran sesuai kebutuhan Anda di HPJAS dengan minimal sewa 2 hari. Sistem mengecek ketersediaan tanggal secara otomatis dan menghitung total sewa serta DP secara real-time.
         </p>
         <div class="pt-2 flex flex-wrap gap-3">
           <a href="#booking" class="bg-amber-400 text-slate-950 font-semibold px-6 py-3 rounded-lg hover:bg-amber-300 transition">
@@ -48,11 +48,11 @@
         </div>
       </div>
       <div class="bg-slate-900/80 border border-slate-700/70 rounded-2xl p-6 space-y-3">
-        <h3 class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Keunggulan Sistem Booking</h3>
+        <h3 class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Ketentuan Sewa HPJAS</h3>
         <ul class="space-y-2.5 text-sm text-slate-200">
+          <li>• Minimal sewa 2 hari (harga tertera berlaku per 2 hari).</li>
           <li>• Bisa booking beberapa item sekaligus (berbeda jas, ukuran, atau tanggal).</li>
           <li>• Pengecekan bentrok tanggal otomatis termasuk persiapan &amp; laundry.</li>
-          <li>• Kalkulasi otomatis total harga sewa dan total DP.</li>
         </ul>
       </div>
     </div>
@@ -62,7 +62,7 @@
     <div class="mb-8">
       <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Koleksi Pilihan</span>
       <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Katalog Persewaan Jas HPJAS</h2>
-      <p class="text-slate-600 text-sm mt-1">Klik "Pilih Jas Ini" untuk langsung mengisi form booking di bawah.</p>
+      <p class="text-slate-600 text-sm mt-1">Harga sewa tertera per 2 hari dengan minimal sewa 2 hari. Klik "Pilih Jas Ini" untuk mengisi form booking.</p>
     </div>
 
     <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -76,7 +76,7 @@
         <span class="text-xs uppercase tracking-widest text-amber-600 font-semibold">Reservasi Online</span>
         <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Form Booking &amp; Kalkulasi Biaya</h2>
         <p class="text-slate-600 text-sm mt-1">
-          Tambahkan satu atau beberapa item jas ke daftar booking lalu lengkapi data penyewa.
+          Minimal sewa 2 hari. Tambahkan satu atau beberapa item jas ke daftar booking lalu lengkapi data penyewa.
         </p>
       </div>
 
@@ -101,15 +101,19 @@
             </div>
           </div>
 
-          <!-- Ringkasan Harga Sewa & DP Item Terpilih -->
-          <div id="itemPriceInfo" class="grid grid-cols-2 gap-3 bg-white border border-slate-200 rounded-xl p-3.5 text-sm">
+          <!-- Ringkasan Tarif per 2 Hari & Kalkulasi Durasi Item -->
+          <div class="grid sm:grid-cols-3 gap-3 bg-white border border-slate-200 rounded-xl p-3.5 text-sm">
             <div>
-              <span class="block text-xs text-slate-500">Harga Sewa / Item</span>
-              <span id="selectedRentalPrice" class="font-bold text-slate-900">Rp0</span>
+              <span class="block text-xs text-slate-500">Harga Sewa / 2 Hari</span>
+              <span id="selectedRentalPrice" class="font-bold text-slate-900">Rp0 / 2 hari</span>
             </div>
             <div>
-              <span class="block text-xs text-slate-500">DP / Item</span>
-              <span id="selectedDpPrice" class="font-bold text-amber-700">Rp0</span>
+              <span class="block text-xs text-slate-500">DP / 2 Hari</span>
+              <span id="selectedDpPrice" class="font-bold text-amber-700">Rp0 / 2 hari</span>
+            </div>
+            <div>
+              <span class="block text-xs text-slate-500">Estimasi Item (Min. 2 Hari)</span>
+              <span id="selectedItemEstimate" class="font-bold text-slate-900">-</span>
             </div>
           </div>
 
@@ -119,14 +123,14 @@
               <input type="date" id="startDate" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" />
             </div>
             <div>
-              <label for="endDate" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Selesai Sewa</label>
+              <label for="endDate" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Selesai Sewa (Min. 2 Hari)</label>
               <input type="date" id="endDate" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" />
             </div>
           </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-lg bg-white border border-slate-200">
             <p id="availabilityStatus" class="text-sm font-medium text-slate-600">
-              Silakan pilih tanggal mulai dan tanggal selesai.
+              Silakan pilih tanggal mulai dan tanggal selesai (minimal sewa 2 hari).
             </p>
             <button
               type="button"
@@ -146,7 +150,7 @@
           </h3>
           <div id="selectedItemsList" class="space-y-2.5">
             <p class="text-sm text-slate-500 bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center">
-              Belum ada item ditambahkan. Pilih tanggal lalu klik "+ Tambah ke Daftar Booking".
+              Belum ada item ditambahkan. Pilih tanggal (minimal 2 hari) lalu klik "+ Tambah ke Daftar Booking".
             </p>
           </div>
 
@@ -198,6 +202,9 @@
     const SUPABASE_ANON_KEY = "sb_publishable_RqhWRcwcn6WJgwoir8OJwA_sdpM1w-F";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const MIN_RENTAL_DAYS = 2;
+    const BILLING_BLOCK_DAYS = 2;
+
     let suitsCatalog = [];
     let selectedItems = [];
     let currentItemAvailable = false;
@@ -211,6 +218,7 @@
     const endDateInput = document.getElementById("endDate");
     const selectedRentalPriceEl = document.getElementById("selectedRentalPrice");
     const selectedDpPriceEl = document.getElementById("selectedDpPrice");
+    const selectedItemEstimateEl = document.getElementById("selectedItemEstimate");
     const statusText = document.getElementById("availabilityStatus");
     const addItemBtn = document.getElementById("addItemBtn");
     const itemCountLabel = document.getElementById("itemCountLabel");
@@ -225,6 +233,35 @@
       return "Rp" + Number(num || 0).toLocaleString("id-ID");
     }
 
+    function calculateRentalDays(startDate, endDate) {
+      if (!startDate || !endDate) return 0;
+      const [sy, sm, sd] = startDate.split("-").map(Number);
+      const [ey, em, ed] = endDate.split("-").map(Number);
+      const sUtc = Date.UTC(sy, sm - 1, sd);
+      const eUtc = Date.UTC(ey, em - 1, ed);
+      if (eUtc < sUtc) return 0;
+      return Math.floor((eUtc - sUtc) / 86400000) + 1;
+    }
+
+    function calculateItemPricing(suit, startDate, endDate) {
+      const days = calculateRentalDays(startDate, endDate);
+      if (!suit || days < MIN_RENTAL_DAYS) {
+        return {
+          days,
+          blocks: 0,
+          rentalPrice: 0,
+          dpAmount: 0
+        };
+      }
+      const blocks = Math.ceil(days / BILLING_BLOCK_DAYS);
+      return {
+        days,
+        blocks,
+        rentalPrice: Number(suit.rentalPrice || 0) * blocks,
+        dpAmount: Number(suit.dpAmount || 0) * blocks
+      };
+    }
+
     function getSelectedSuit() {
       return suitsCatalog.find((s) => s.id === suitSelect.value);
     }
@@ -232,12 +269,22 @@
     function updateSelectedSuitPricePreview() {
       const suit = getSelectedSuit();
       if (!suit) {
-        selectedRentalPriceEl.textContent = "Rp0";
-        selectedDpPriceEl.textContent = "Rp0";
+        selectedRentalPriceEl.textContent = "Rp0 / 2 hari";
+        selectedDpPriceEl.textContent = "Rp0 / 2 hari";
+        selectedItemEstimateEl.textContent = "-";
         return;
       }
-      selectedRentalPriceEl.textContent = formatRupiah(suit.rentalPrice);
-      selectedDpPriceEl.textContent = formatRupiah(suit.dpAmount);
+      selectedRentalPriceEl.textContent = `${formatRupiah(suit.rentalPrice)} / 2 hari`;
+      selectedDpPriceEl.textContent = `${formatRupiah(suit.dpAmount)} / 2 hari`;
+
+      const pricing = calculateItemPricing(suit, startDateInput.value, endDateInput.value);
+      if (pricing.days === 0) {
+        selectedItemEstimateEl.textContent = `Min. ${MIN_RENTAL_DAYS} hari`;
+      } else if (pricing.days < MIN_RENTAL_DAYS) {
+        selectedItemEstimateEl.textContent = `${pricing.days} hari (kurang dari min. ${MIN_RENTAL_DAYS} hari)`;
+      } else {
+        selectedItemEstimateEl.textContent = `${pricing.days} hari (${formatRupiah(pricing.rentalPrice)} | DP ${formatRupiah(pricing.dpAmount)})`;
+      }
     }
 
     async function loadCatalog() {
@@ -281,7 +328,7 @@
       suitsCatalog.forEach((suit) => {
         const opt = document.createElement("option");
         opt.value = suit.id;
-        opt.textContent = `${suit.name} — Sewa ${formatRupiah(suit.rentalPrice)} (DP ${formatRupiah(suit.dpAmount)})`;
+        opt.textContent = `${suit.name} — ${formatRupiah(suit.rentalPrice)} / 2 hari (DP ${formatRupiah(suit.dpAmount)})`;
         suitSelect.appendChild(opt);
 
         const card = document.createElement("article");
@@ -296,9 +343,9 @@
             </div>
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
               <div>
-                <p class="text-xs text-slate-500">Harga Sewa / DP</p>
-                <p class="text-sm font-bold text-slate-900">${formatRupiah(suit.rentalPrice)}</p>
-                <p class="text-xs text-amber-700 font-semibold">DP ${formatRupiah(suit.dpAmount)}</p>
+                <p class="text-xs text-slate-500">Harga Sewa (Min. 2 Hari)</p>
+                <p class="text-sm font-bold text-slate-900">${formatRupiah(suit.rentalPrice)} <span class="text-xs font-normal text-slate-500">/ 2 hari</span></p>
+                <p class="text-xs text-amber-700 font-semibold">DP ${formatRupiah(suit.dpAmount)} / 2 hari</p>
               </div>
               <button
                 type="button"
@@ -344,13 +391,20 @@
       const endDate = endDateInput.value;
 
       if (!suit || !startDate || !endDate) {
-        statusText.textContent = "Silakan pilih tanggal mulai dan tanggal selesai.";
+        statusText.textContent = "Silakan pilih tanggal mulai dan tanggal selesai (minimal sewa 2 hari).";
         statusText.className = "text-sm font-medium text-slate-600";
         return false;
       }
 
       if (endDate < startDate) {
         statusText.textContent = "Tanggal selesai tidak boleh lebih awal dari tanggal mulai.";
+        statusText.className = "text-sm font-medium text-red-600";
+        return false;
+      }
+
+      const days = calculateRentalDays(startDate, endDate);
+      if (days < MIN_RENTAL_DAYS) {
+        statusText.textContent = `Minimal sewa ${MIN_RENTAL_DAYS} hari.`;
         statusText.className = "text-sm font-medium text-red-600";
         return false;
       }
@@ -406,7 +460,7 @@
       if (selectedItems.length === 0) {
         selectedItemsList.innerHTML = `
           <p class="text-sm text-slate-500 bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center">
-            Belum ada item ditambahkan. Pilih tanggal lalu klik "+ Tambah ke Daftar Booking".
+            Belum ada item ditambahkan. Pilih tanggal (minimal 2 hari) lalu klik "+ Tambah ke Daftar Booking".
           </p>
         `;
         return;
@@ -419,7 +473,7 @@
         row.innerHTML = `
           <div>
             <p class="font-bold text-slate-900">${index + 1}. ${item.suit_name} <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Ukuran ${item.size}</span></p>
-            <p class="text-xs text-slate-500 mt-0.5">Periode: ${item.start_date} s/d ${item.end_date}</p>
+            <p class="text-xs text-slate-500 mt-0.5">Periode: ${item.start_date} s/d ${item.end_date} (${item.rental_days} hari)</p>
             <p class="text-xs text-slate-700 mt-1">
               Sewa: <strong>${formatRupiah(item.rental_price)}</strong> &bull; DP: <strong class="text-amber-700">${formatRupiah(item.dp_amount)}</strong>
             </p>
@@ -447,14 +501,18 @@
       if (!ok || !currentItemAvailable) return;
 
       const suit = getSelectedSuit();
+      const pricing = calculateItemPricing(suit, startDateInput.value, endDateInput.value);
+      if (pricing.days < MIN_RENTAL_DAYS) return;
+
       selectedItems.push({
         suit_id: suit.id,
         suit_name: suit.name,
         size: sizeSelect.value,
         start_date: startDateInput.value,
         end_date: endDateInput.value,
-        rental_price: Number(suit.rentalPrice),
-        dp_amount: Number(suit.dpAmount)
+        rental_days: pricing.days,
+        rental_price: pricing.rentalPrice,
+        dp_amount: pricing.dpAmount
       });
 
       renderSelectedItems();
@@ -480,8 +538,17 @@
 
       submitBtn.disabled = true;
 
-      // Re-verifikasi semua item sebelum simpan ke database
       for (const item of selectedItems) {
+        if (calculateRentalDays(item.start_date, item.end_date) < MIN_RENTAL_DAYS) {
+          bookingResult.innerHTML = `
+            <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+              Minimal sewa adalah ${MIN_RENTAL_DAYS} hari untuk setiap item.
+            </div>
+          `;
+          submitBtn.disabled = false;
+          return;
+        }
+
         const { data: bookedCount, error } = await supabaseClient.rpc("get_booked_count", {
           p_suit_id: item.suit_id,
           p_size: item.size,
@@ -537,7 +604,7 @@
       const itemsHtml = payloads
         .map(
           (p, i) =>
-            `<li>• <strong>${p.booking_code}</strong>: ${p.suit_name} (${p.size}) — ${p.start_date} s/d ${p.end_date} | DP ${formatRupiah(p.dp_amount)}</li>`
+            `<li>• <strong>${p.booking_code}</strong>: ${p.suit_name} (${p.size}) — ${p.start_date} s/d ${p.end_date} (${selectedItems[i].rental_days} hari) | Sewa ${formatRupiah(selectedItems[i].rental_price)} | DP ${formatRupiah(p.dp_amount)}</li>`
         )
         .join("");
 
