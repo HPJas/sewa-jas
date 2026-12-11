@@ -53,22 +53,34 @@
       <!-- Baris Utama: Daftar Booking Masuk (Kiri) & Kolom Invoice Admin ke Pelanggan (Kanan) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Daftar Booking Masuk -->
-        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm overflow-x-auto">
-          <h2 class="text-lg font-bold mb-4">Daftar Booking Masuk</h2>
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b bg-slate-50 text-[11px] uppercase text-slate-600">
-                <th class="p-2.5">Kode</th>
-                <th class="p-2.5">Jas &amp; Ukuran</th>
-                <th class="p-2.5">Tanggal Sewa</th>
-                <th class="p-2.5">Penyewa &amp; WA</th>
-                <th class="p-2.5">DP</th>
-                <th class="p-2.5">Status</th>
-                <th class="p-2.5">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="bookingsTableBody" class="divide-y text-xs"></tbody>
-          </table>
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg font-bold">Daftar Booking Masuk</h2>
+            <button
+              type="button"
+              onclick="downloadBookingsExcel()"
+              class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"
+            >
+              Download Excel
+            </button>
+          </div>
+
+          <div class="max-h-[420px] overflow-y-auto overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 z-10">
+                <tr class="border-b bg-slate-100 text-[11px] uppercase text-slate-600">
+                  <th class="p-2.5">Kode</th>
+                  <th class="p-2.5">Jas &amp; Ukuran</th>
+                  <th class="p-2.5">Tanggal Sewa</th>
+                  <th class="p-2.5">Penyewa &amp; WA</th>
+                  <th class="p-2.5">DP</th>
+                  <th class="p-2.5">Status</th>
+                  <th class="p-2.5">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody" class="divide-y text-xs bg-white"></tbody>
+            </table>
+          </div>
         </div>
 
         <!-- Kolom Invoice Admin ke Pelanggan (Di Samping Daftar Booking Masuk) -->
@@ -260,6 +272,83 @@
       const yy = yyyy.slice(-2);
       return `${dd.padStart(2, "0")}/${mm.padStart(2, "0")}/${yy}`;
     }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.downloadBookingsExcel = function () {
+      if (!bookingsCache.length) {
+        alert("Belum ada data booking masuk untuk diunduh.");
+        return;
+      }
+
+      const rowsHtml = bookingsCache
+        .map((b, idx) => {
+          const days = calculateRentalDays(b.start_date, b.end_date);
+          return `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${escapeHtml(b.booking_code)}</td>
+              <td>${escapeHtml(b.suit_name)}</td>
+              <td>${escapeHtml(b.size)}</td>
+              <td>${escapeHtml(formatDateShort(b.start_date))}</td>
+              <td>${escapeHtml(formatDateShort(b.end_date))}</td>
+              <td>${days}</td>
+              <td>${escapeHtml(b.customer_name)}</td>
+              <td>'${escapeHtml(b.customer_phone)}</td>
+              <td>${Number(b.dp_amount || 0)}</td>
+              <td>${escapeHtml(b.status)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      const excelDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+        </head>
+        <body>
+          <table border="1">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Kode Booking</th>
+                <th>Nama Jas</th>
+                <th>Ukuran</th>
+                <th>Tanggal Mulai</th>
+                <th>Tanggal Selesai</th>
+                <th>Durasi (Hari)</th>
+                <th>Nama Penyewa</th>
+                <th>No. WhatsApp</th>
+                <th>Nominal DP (Rp)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob([excelDoc], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `HPJAS-Booking-${today}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
 
     function normalizeWhatsAppPhone(phone) {
       let digits = String(phone || "").replace(/\D+/g, "");
