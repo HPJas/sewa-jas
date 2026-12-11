@@ -107,4 +107,276 @@
             </div>
             <div>
               <label for="endDate" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Selesai Sewa</label>
-              <input type="date" id="endDate" class="w-full bg-white border border-slate-
+              <input type="date" id="endDate" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" required />
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-white border border-slate-200">
+            <p id="availabilityStatus" class="text-sm font-medium text-slate-600">
+              Silakan pilih tanggal mulai dan tanggal selesai.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="customerName" class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label>
+              <input type="text" id="customerName" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" placeholder="Contoh: Budi Santoso" required />
+            </div>
+            <div>
+              <label for="customerPhone" class="block text-sm font-medium text-slate-700 mb-1">No. WhatsApp / HP</label>
+              <input type="tel" id="customerPhone" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm" placeholder="Contoh: 081234567890" required />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            id="submitBookingBtn"
+            class="w-full bg-slate-950 text-amber-400 font-semibold py-3 rounded-lg hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed transition"
+          >
+            Kunci Jadwal &amp; Booking
+          </button>
+        </form>
+
+        <div id="bookingResult" class="mt-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-slate-950 text-slate-400 text-xs py-6 px-4 text-center">
+    <p>&copy; <span id="yearNow"></span> HPJAS. Semua hak dilindungi.</p>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://tufripquzmaxudirrtjw.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_RqhWRcwcn6WJgwoir8OJwA_sdpM1w-F";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let suitsCatalog = [];
+
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    const catalogGrid = document.getElementById("catalogGrid");
+    const suitSelect = document.getElementById("suitSelect");
+    const sizeSelect = document.getElementById("sizeSelect");
+    const startDateInput = document.getElementById("startDate");
+    const endDateInput = document.getElementById("endDate");
+    const statusText = document.getElementById("availabilityStatus");
+    const submitBtn = document.getElementById("submitBookingBtn");
+    const bookingForm = document.getElementById("bookingForm");
+    const bookingResult = document.getElementById("bookingResult");
+
+    function formatRupiah(num) {
+      return "Rp" + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    async function loadCatalog() {
+      const { data, error } = await supabaseClient
+        .from("suits")
+        .select("*")
+        .eq("is_active", true)
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        catalogGrid.innerHTML = `<p class="text-sm text-red-600">Gagal memuat katalog: ${error.message}</p>`;
+        return;
+      }
+
+      suitsCatalog = (data || []).map((row) => ({
+        id: row.id,
+        name: row.name,
+        category: row.category,
+        rentalPrice: row.rental_price,
+        dpAmount: row.dp_amount,
+        image: row.image,
+        description: row.description,
+        stockPerSize: {
+          S: row.stock_s ?? 0,
+          M: row.stock_m ?? 0,
+          L: row.stock_l ?? 0,
+          XL: row.stock_xl ?? 0,
+          XXL: row.stock_xxl ?? 0,
+          XXXL: row.stock_xxxl ?? 0
+        }
+      }));
+
+      catalogGrid.innerHTML = "";
+      suitSelect.innerHTML = "";
+
+      if (suitsCatalog.length === 0) {
+        catalogGrid.innerHTML = `<p class="text-sm text-slate-500">Belum ada koleksi jas tersedia.</p>`;
+        return;
+      }
+
+      suitsCatalog.forEach((suit) => {
+        const opt = document.createElement("option");
+        opt.value = suit.id;
+        opt.textContent = `${suit.name} (DP ${formatRupiah(suit.dpAmount)})`;
+        suitSelect.appendChild(opt);
+
+        const card = document.createElement("article");
+        card.className = "bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col";
+        card.innerHTML = `
+          <img src="${suit.image}" alt="${suit.name}" class="h-52 w-full object-cover bg-slate-200" />
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">${suit.category}</span>
+              <h3 class="text-lg font-bold text-slate-900">${suit.name}</h3>
+              <p class="text-sm text-slate-600">${suit.description}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs text-slate-500">Sewa / DP</p>
+                <p class="text-sm font-bold text-slate-900">${formatRupiah(suit.rentalPrice)} <span class="text-xs font-normal text-slate-500">(DP ${formatRupiah(suit.dpAmount)})</span></p>
+              </div>
+              <button
+                type="button"
+                data-suit-id="${suit.id}"
+                class="select-suit-btn bg-slate-900 text-amber-400 text-xs font-semibold px-3.5 py-2 rounded-lg hover:bg-slate-800 transition"
+              >
+                Pilih Jas Ini
+              </button>
+            </div>
+          </div>
+        `;
+        catalogGrid.appendChild(card);
+      });
+
+      document.querySelectorAll(".select-suit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          suitSelect.value = btn.getAttribute("data-suit-id");
+          document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+          checkAvailability();
+        });
+      });
+    }
+
+    const todayStr = new Date().toISOString().split("T")[0];
+    startDateInput.min = todayStr;
+    endDateInput.min = todayStr;
+
+    function getSelectedSuit() {
+      return suitsCatalog.find((s) => s.id === suitSelect.value);
+    }
+
+    async function checkAvailability() {
+      const suit = getSelectedSuit();
+      const size = sizeSelect.value;
+      const startDate = startDateInput.value;
+      const endDate = endDateInput.value;
+
+      if (!suit || !startDate || !endDate) {
+        statusText.textContent = "Silakan pilih tanggal mulai dan tanggal selesai.";
+        statusText.className = "text-sm font-medium text-slate-600";
+        submitBtn.disabled = false;
+        return { available: false, remaining: 0 };
+      }
+
+      if (endDate < startDate) {
+        statusText.textContent = "Tanggal selesai tidak boleh lebih awal dari tanggal mulai.";
+        statusText.className = "text-sm font-medium text-red-600";
+        submitBtn.disabled = true;
+        return { available: false, remaining: 0 };
+      }
+
+      statusText.textContent = "Mengecek ketersediaan...";
+      statusText.className = "text-sm font-medium text-slate-600";
+
+      const { data: bookedCount, error } = await supabaseClient.rpc("get_booked_count", {
+        p_suit_id: suit.id,
+        p_size: size,
+        p_start_date: startDate,
+        p_end_date: endDate
+      });
+
+      if (error) {
+        statusText.textContent = "Tidak tersedia";
+        statusText.className = "text-sm font-medium text-red-600";
+        submitBtn.disabled = true;
+        return { available: false, remaining: 0 };
+      }
+
+      const totalStock = suit.stockPerSize[size] || 0;
+      const count = Number(bookedCount || 0);
+      const remaining = totalStock - count;
+
+      if (remaining <= 0) {
+        statusText.textContent = "Tidak tersedia";
+        statusText.className = "text-sm font-medium text-red-600";
+        submitBtn.disabled = true;
+        return { available: false, remaining: 0 };
+      }
+
+      statusText.textContent = "Tersedia";
+      statusText.className = "text-sm font-medium text-emerald-700";
+      submitBtn.disabled = false;
+      return { available: true, remaining };
+    }
+
+    [suitSelect, sizeSelect, startDateInput, endDateInput].forEach((el) => {
+      el.addEventListener("change", checkAvailability);
+    });
+
+    bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      bookingResult.innerHTML = "";
+
+      const check = await checkAvailability();
+      if (!check.available) {
+        bookingResult.innerHTML = `
+          <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+            Tidak tersedia
+          </div>
+        `;
+        return;
+      }
+
+      const suit = getSelectedSuit();
+      const bookingCode = "HPJAS-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+
+      const payload = {
+        booking_code: bookingCode,
+        suit_id: suit.id,
+        suit_name: suit.name,
+        size: sizeSelect.value,
+        start_date: startDateInput.value,
+        end_date: endDateInput.value,
+        customer_name: document.getElementById("customerName").value.trim(),
+        customer_phone: document.getElementById("customerPhone").value.trim(),
+        dp_amount: suit.dpAmount,
+        status: "PENDING_PAYMENT"
+      };
+
+      const { error } = await supabaseClient.from("bookings").insert([payload]);
+
+      if (error) {
+        bookingResult.innerHTML = `
+          <div class="p-4 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+            Gagal menyimpan booking: ${error.message}
+          </div>
+        `;
+        submitBtn.disabled = false;
+        return;
+      }
+
+      bookingResult.innerHTML = `
+        <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1.5 text-sm">
+          <p class="font-bold text-base text-emerald-800">Jadwal Berhasil Dikunci di HPJAS!</p>
+          <p><strong>Kode Booking:</strong> ${bookingCode}</p>
+          <p><strong>Jas &amp; Ukuran:</strong> ${payload.suit_name} (Ukuran ${payload.size})</p>
+          <p><strong>Periode Sewa:</strong> ${payload.start_date} s/d ${payload.end_date}</p>
+          <p><strong>Penyewa:</strong> ${payload.customer_name} (${payload.customer_phone})</p>
+          <p><strong>Nominal DP:</strong> ${formatRupiah(payload.dp_amount)}</p>
+        </div>
+      `;
+
+      bookingForm.reset();
+      suitSelect.value = suit.id;
+      sizeSelect.value = payload.size;
+      await checkAvailability();
+    });
+
+    loadCatalog();
+  </script>
+</body>
+</html>
